@@ -1,0 +1,2089 @@
+[
+ {
+  "id": "AC-LIS-FADO1",
+  "name": "Fado dinner in Alfama",
+  "city": "LIS",
+  "neighbourhood": "Alfama",
+  "tags": [
+   "food",
+   "music",
+   "old_town"
+  ],
+  "duration_min": 150,
+  "price_cents_per_person": 6500,
+  "opening_hours": {
+   "1": [
+    [
+     "19:00",
+     "23:30"
+    ]
+   ],
+   "2": [
+    [
+     "19:00",
+     "23:30"
+    ]
+   ],
+   "3": [
+    [
+     "19:00",
+     "23:30"
+    ]
+   ],
+   "4": [
+    [
+     "19:00",
+     "23:30"
+    ]
+   ],
+   "5": [
+    [
+     "19:00",
+     "23:30"
+    ]
+   ],
+   "6": [
+    [
+     "19:00",
+     "23:30"
+    ]
+   ],
+   "7": [
+    [
+     "19:00",
+     "23:30"
+    ]
+   ]
+  },
+  "step_free": false
+ },
+ {
+  "id": "AC-LIS-ALF1",
+  "name": "Alfama walking tour",
+  "city": "LIS",
+  "neighbourhood": "Alfama",
+  "tags": [
+   "history",
+   "old_town",
+   "tour"
+  ],
+  "duration_min": 150,
+  "price_cents_per_person": 2000,
+  "opening_hours": {
+   "1": [
+    [
+     "09:30",
+     "18:00"
+    ]
+   ],
+   "2": [
+    [
+     "09:30",
+     "18:00"
+    ]
+   ],
+   "3": [
+    [
+     "09:30",
+     "18:00"
+    ]
+   ],
+   "4": [
+    [
+     "09:30",
+     "18:00"
+    ]
+   ],
+   "5": [
+    [
+     "09:30",
+     "18:00"
+    ]
+   ],
+   "6": [
+    [
+     "09:30",
+     "18:00"
+    ]
+   ],
+   "7": [
+    [
+     "09:30",
+     "18:00"
+    ]
+   ]
+  },
+  "step_free": false
+ },
+ {
+  "id": "AC-LIS-CAST1",
+  "name": "São Jorge Castle",
+  "city": "LIS",
+  "neighbourhood": "Alfama",
+  "tags": [
+   "history",
+   "viewpoints"
+  ],
+  "duration_min": 120,
+  "price_cents_per_person": 1500,
+  "opening_hours": {
+   "1": [
+    [
+     "09:00",
+     "21:00"
+    ]
+   ],
+   "2": [
+    [
+     "09:00",
+     "21:00"
+    ]
+   ],
+   "3": [
+    [
+     "09:00",
+     "21:00"
+    ]
+   ],
+   "4": [
+    [
+     "09:00",
+     "21:00"
+    ]
+   ],
+   "5": [
+    [
+     "09:00",
+     "21:00"
+    ]
+   ],
+   "6": [
+    [
+     "09:00",
+     "21:00"
+    ]
+   ],
+   "7": [
+    [
+     "09:00",
+     "21:00"
+    ]
+   ]
+  },
+  "step_free": false
+ },
+ {
+  "id": "AC-LIS-SE1",
+  "name": "Lisbon Cathedral",
+  "city": "LIS",
+  "neighbourhood": "Alfama",
+  "tags": [
+   "history",
+   "architecture",
+   "old_town"
+  ],
+  "duration_min": 60,
+  "price_cents_per_person": 500,
+  "opening_hours": {
+   "1": [
+    [
+     "10:00",
+     "18:00"
+    ]
+   ],
+   "2": [
+    [
+     "10:00",
+     "18:00"
+    ]
+   ],
+   "3": [
+    [
+     "10:00",
+     "18:00"
+    ]
+   ],
+   "4": [
+    [
+     "10:00",
+     "18:00"
+    ]
+   ],
+   "5": [
+    [
+     "10:00",
+     "18:00"
+    ]
+   ],
+   "6": [
+    [
+     "10:00",
+     "18:00"
+    ]
+   ]
+  },
+  "step_free": true
+ },
+ {
+  "id": "AC-LIS-FADM1",
+  "name": "Fado Museum",
+  "city": "LIS",
+  "neighbourhood": "Alfama",
+  "tags": [
+   "museum",
+   "music"
+  ],
+  "duration_min": 90,
+  "price_cents_per_person": 700,
+  "opening_hours": {
+   "2": [
+    [
+     "10:00",
+     "18:00"
+    ]
+   ],
+   "3": [
+    [
+     "10:00",
+     "18:00"
+    ]
+   ],
+   "4": [
+    [
+     "10:00",
+     "18:00"
+    ]
+   ],
+   "5": [
+    [
+     "10:00",
+     "18:00"
+    ]
+   ],
+   "6": [
+    [
+     "10:00",
+     "18:00"
+    ]
+   ],
+   "7": [
+    [
+     "10:00",
+     "18:00"
+    ]
+   ]
+  },
+  "step_free": true
+ },
+ {
+  "id": "AC-LIS-GRA1",
+  "name": "Graça viewpoint at sunset",
+  "city": "LIS",
+  "neighbourhood": "Graça",
+  "tags": [
+   "viewpoints",
+   "outdoors"
+  ],
+  "duration_min": 60,
+  "price_cents_per_person": 0,
+  "opening_hours": {
+   "1": [
+    [
+     "07:00",
+     "22:00"
+    ]
+   ],
+   "2": [
+    [
+     "07:00",
+     "22:00"
+    ]
+   ],
+   "3": [
+    [
+     "07:00",
+     "22:00"
+    ]
+   ],
+   "4": [
+    [
+     "07:00",
+     "22:00"
+    ]
+   ],
+   "5": [
+    [
+     "07:00",
+     "22:00"
+    ]
+   ],
+   "6": [
+    [
+     "07:00",
+     "22:00"
+    ]
+   ],
+   "7": [
+    [
+     "07:00",
+     "22:00"
+    ]
+   ]
+  },
+  "step_free": true
+ },
+ {
+  "id": "AC-LIS-GRA2",
+  "name": "Senhora do Monte stroll",
+  "city": "LIS",
+  "neighbourhood": "Graça",
+  "tags": [
+   "viewpoints",
+   "old_town"
+  ],
+  "duration_min": 60,
+  "price_cents_per_person": 0,
+  "opening_hours": {
+   "1": [
+    [
+     "07:00",
+     "22:00"
+    ]
+   ],
+   "2": [
+    [
+     "07:00",
+     "22:00"
+    ]
+   ],
+   "3": [
+    [
+     "07:00",
+     "22:00"
+    ]
+   ],
+   "4": [
+    [
+     "07:00",
+     "22:00"
+    ]
+   ],
+   "5": [
+    [
+     "07:00",
+     "22:00"
+    ]
+   ],
+   "6": [
+    [
+     "07:00",
+     "22:00"
+    ]
+   ],
+   "7": [
+    [
+     "07:00",
+     "22:00"
+    ]
+   ]
+  },
+  "step_free": false
+ },
+ {
+  "id": "AC-LIS-GRA3",
+  "name": "Neighbourhood petiscos crawl",
+  "city": "LIS",
+  "neighbourhood": "Graça",
+  "tags": [
+   "food",
+   "old_town",
+   "tour"
+  ],
+  "duration_min": 180,
+  "price_cents_per_person": 4500,
+  "opening_hours": {
+   "2": [
+    [
+     "12:00",
+     "22:00"
+    ]
+   ],
+   "3": [
+    [
+     "12:00",
+     "22:00"
+    ]
+   ],
+   "4": [
+    [
+     "12:00",
+     "22:00"
+    ]
+   ],
+   "5": [
+    [
+     "12:00",
+     "22:00"
+    ]
+   ],
+   "6": [
+    [
+     "12:00",
+     "22:00"
+    ]
+   ],
+   "7": [
+    [
+     "12:00",
+     "22:00"
+    ]
+   ]
+  },
+  "step_free": false
+ },
+ {
+  "id": "AC-LIS-FEIRA1",
+  "name": "Feira da Ladra flea market",
+  "city": "LIS",
+  "neighbourhood": "Alfama",
+  "tags": [
+   "shopping",
+   "old_town"
+  ],
+  "duration_min": 90,
+  "price_cents_per_person": 0,
+  "opening_hours": {
+   "2": [
+    [
+     "09:00",
+     "17:00"
+    ]
+   ],
+   "6": [
+    [
+     "09:00",
+     "17:00"
+    ]
+   ]
+  },
+  "step_free": false
+ },
+ {
+  "id": "AC-LIS-BAI1",
+  "name": "Baixa food market lunch",
+  "city": "LIS",
+  "neighbourhood": "Baixa",
+  "tags": [
+   "food"
+  ],
+  "duration_min": 90,
+  "price_cents_per_person": 2500,
+  "opening_hours": {
+   "1": [
+    [
+     "11:00",
+     "23:00"
+    ]
+   ],
+   "2": [
+    [
+     "11:00",
+     "23:00"
+    ]
+   ],
+   "3": [
+    [
+     "11:00",
+     "23:00"
+    ]
+   ],
+   "4": [
+    [
+     "11:00",
+     "23:00"
+    ]
+   ],
+   "5": [
+    [
+     "11:00",
+     "23:00"
+    ]
+   ],
+   "6": [
+    [
+     "11:00",
+     "23:00"
+    ]
+   ],
+   "7": [
+    [
+     "11:00",
+     "23:00"
+    ]
+   ]
+  },
+  "step_free": true
+ },
+ {
+  "id": "AC-LIS-BAI2",
+  "name": "Santa Justa Lift",
+  "city": "LIS",
+  "neighbourhood": "Baixa",
+  "tags": [
+   "viewpoints",
+   "architecture"
+  ],
+  "duration_min": 45,
+  "price_cents_per_person": 600,
+  "opening_hours": {
+   "1": [
+    [
+     "08:00",
+     "21:00"
+    ]
+   ],
+   "2": [
+    [
+     "08:00",
+     "21:00"
+    ]
+   ],
+   "3": [
+    [
+     "08:00",
+     "21:00"
+    ]
+   ],
+   "4": [
+    [
+     "08:00",
+     "21:00"
+    ]
+   ],
+   "5": [
+    [
+     "08:00",
+     "21:00"
+    ]
+   ],
+   "6": [
+    [
+     "08:00",
+     "21:00"
+    ]
+   ],
+   "7": [
+    [
+     "08:00",
+     "21:00"
+    ]
+   ]
+  },
+  "step_free": true
+ },
+ {
+  "id": "AC-LIS-BAI3",
+  "name": "Roman galleries and Baixa history walk",
+  "city": "LIS",
+  "neighbourhood": "Baixa",
+  "tags": [
+   "history",
+   "tour"
+  ],
+  "duration_min": 120,
+  "price_cents_per_person": 1800,
+  "opening_hours": {
+   "2": [
+    [
+     "10:00",
+     "17:00"
+    ]
+   ],
+   "3": [
+    [
+     "10:00",
+     "17:00"
+    ]
+   ],
+   "4": [
+    [
+     "10:00",
+     "17:00"
+    ]
+   ],
+   "5": [
+    [
+     "10:00",
+     "17:00"
+    ]
+   ],
+   "6": [
+    [
+     "10:00",
+     "17:00"
+    ]
+   ],
+   "7": [
+    [
+     "10:00",
+     "17:00"
+    ]
+   ]
+  },
+  "step_free": true
+ },
+ {
+  "id": "AC-LIS-CHI1",
+  "name": "Carmo Convent ruins",
+  "city": "LIS",
+  "neighbourhood": "Chiado",
+  "tags": [
+   "history",
+   "museum",
+   "architecture"
+  ],
+  "duration_min": 75,
+  "price_cents_per_person": 700,
+  "opening_hours": {
+   "1": [
+    [
+     "10:00",
+     "19:00"
+    ]
+   ],
+   "2": [
+    [
+     "10:00",
+     "19:00"
+    ]
+   ],
+   "3": [
+    [
+     "10:00",
+     "19:00"
+    ]
+   ],
+   "4": [
+    [
+     "10:00",
+     "19:00"
+    ]
+   ],
+   "5": [
+    [
+     "10:00",
+     "19:00"
+    ]
+   ],
+   "6": [
+    [
+     "10:00",
+     "19:00"
+    ]
+   ]
+  },
+  "step_free": false
+ },
+ {
+  "id": "AC-LIS-CHI2",
+  "name": "Contemporary Art Museum",
+  "city": "LIS",
+  "neighbourhood": "Chiado",
+  "tags": [
+   "museum",
+   "art"
+  ],
+  "duration_min": 90,
+  "price_cents_per_person": 1000,
+  "opening_hours": {
+   "2": [
+    [
+     "10:00",
+     "18:00"
+    ]
+   ],
+   "3": [
+    [
+     "10:00",
+     "18:00"
+    ]
+   ],
+   "4": [
+    [
+     "10:00",
+     "18:00"
+    ]
+   ],
+   "5": [
+    [
+     "10:00",
+     "18:00"
+    ]
+   ],
+   "6": [
+    [
+     "10:00",
+     "18:00"
+    ]
+   ],
+   "7": [
+    [
+     "10:00",
+     "18:00"
+    ]
+   ]
+  },
+  "step_free": true
+ },
+ {
+  "id": "AC-LIS-CHI3",
+  "name": "Pastry and coffee tasting",
+  "city": "LIS",
+  "neighbourhood": "Chiado",
+  "tags": [
+   "food"
+  ],
+  "duration_min": 75,
+  "price_cents_per_person": 2200,
+  "opening_hours": {
+   "1": [
+    [
+     "09:00",
+     "18:00"
+    ]
+   ],
+   "2": [
+    [
+     "09:00",
+     "18:00"
+    ]
+   ],
+   "3": [
+    [
+     "09:00",
+     "18:00"
+    ]
+   ],
+   "4": [
+    [
+     "09:00",
+     "18:00"
+    ]
+   ],
+   "5": [
+    [
+     "09:00",
+     "18:00"
+    ]
+   ],
+   "6": [
+    [
+     "09:00",
+     "18:00"
+    ]
+   ],
+   "7": [
+    [
+     "09:00",
+     "18:00"
+    ]
+   ]
+  },
+  "step_free": true
+ },
+ {
+  "id": "AC-LIS-BAL1",
+  "name": "São Pedro de Alcântara viewpoint",
+  "city": "LIS",
+  "neighbourhood": "Bairro Alto",
+  "tags": [
+   "viewpoints"
+  ],
+  "duration_min": 45,
+  "price_cents_per_person": 0,
+  "opening_hours": {
+   "1": [
+    [
+     "07:00",
+     "23:00"
+    ]
+   ],
+   "2": [
+    [
+     "07:00",
+     "23:00"
+    ]
+   ],
+   "3": [
+    [
+     "07:00",
+     "23:00"
+    ]
+   ],
+   "4": [
+    [
+     "07:00",
+     "23:00"
+    ]
+   ],
+   "5": [
+    [
+     "07:00",
+     "23:00"
+    ]
+   ],
+   "6": [
+    [
+     "07:00",
+     "23:00"
+    ]
+   ],
+   "7": [
+    [
+     "07:00",
+     "23:00"
+    ]
+   ]
+  },
+  "step_free": true
+ },
+ {
+  "id": "AC-LIS-BAL2",
+  "name": "Live music bar night",
+  "city": "LIS",
+  "neighbourhood": "Bairro Alto",
+  "tags": [
+   "music",
+   "nightlife"
+  ],
+  "duration_min": 150,
+  "price_cents_per_person": 2000,
+  "opening_hours": {
+   "2": [
+    [
+     "21:00",
+     "23:59"
+    ]
+   ],
+   "3": [
+    [
+     "21:00",
+     "23:59"
+    ]
+   ],
+   "4": [
+    [
+     "21:00",
+     "23:59"
+    ]
+   ],
+   "5": [
+    [
+     "21:00",
+     "23:59"
+    ]
+   ],
+   "6": [
+    [
+     "21:00",
+     "23:59"
+    ]
+   ],
+   "7": [
+    [
+     "21:00",
+     "23:59"
+    ]
+   ]
+  },
+  "step_free": false
+ },
+ {
+  "id": "AC-LIS-BAL3",
+  "name": "Tavern dinner",
+  "city": "LIS",
+  "neighbourhood": "Bairro Alto",
+  "tags": [
+   "food"
+  ],
+  "duration_min": 105,
+  "price_cents_per_person": 3800,
+  "opening_hours": {
+   "1": [
+    [
+     "18:30",
+     "23:30"
+    ]
+   ],
+   "2": [
+    [
+     "18:30",
+     "23:30"
+    ]
+   ],
+   "3": [
+    [
+     "18:30",
+     "23:30"
+    ]
+   ],
+   "4": [
+    [
+     "18:30",
+     "23:30"
+    ]
+   ],
+   "5": [
+    [
+     "18:30",
+     "23:30"
+    ]
+   ],
+   "6": [
+    [
+     "18:30",
+     "23:30"
+    ]
+   ],
+   "7": [
+    [
+     "18:30",
+     "23:30"
+    ]
+   ]
+  },
+  "step_free": false
+ },
+ {
+  "id": "AC-LIS-BEL1",
+  "name": "Jerónimos Monastery",
+  "city": "LIS",
+  "neighbourhood": "Belém",
+  "tags": [
+   "history",
+   "architecture"
+  ],
+  "duration_min": 120,
+  "price_cents_per_person": 1800,
+  "opening_hours": {
+   "2": [
+    [
+     "09:30",
+     "18:00"
+    ]
+   ],
+   "3": [
+    [
+     "09:30",
+     "18:00"
+    ]
+   ],
+   "4": [
+    [
+     "09:30",
+     "18:00"
+    ]
+   ],
+   "5": [
+    [
+     "09:30",
+     "18:00"
+    ]
+   ],
+   "6": [
+    [
+     "09:30",
+     "18:00"
+    ]
+   ],
+   "7": [
+    [
+     "09:30",
+     "18:00"
+    ]
+   ]
+  },
+  "step_free": true
+ },
+ {
+  "id": "AC-LIS-BEL2",
+  "name": "Belém Tower",
+  "city": "LIS",
+  "neighbourhood": "Belém",
+  "tags": [
+   "history",
+   "architecture",
+   "viewpoints"
+  ],
+  "duration_min": 60,
+  "price_cents_per_person": 900,
+  "opening_hours": {
+   "2": [
+    [
+     "09:30",
+     "18:00"
+    ]
+   ],
+   "3": [
+    [
+     "09:30",
+     "18:00"
+    ]
+   ],
+   "4": [
+    [
+     "09:30",
+     "18:00"
+    ]
+   ],
+   "5": [
+    [
+     "09:30",
+     "18:00"
+    ]
+   ],
+   "6": [
+    [
+     "09:30",
+     "18:00"
+    ]
+   ],
+   "7": [
+    [
+     "09:30",
+     "18:00"
+    ]
+   ]
+  },
+  "step_free": false
+ },
+ {
+  "id": "AC-LIS-BEL3",
+  "name": "Custard tarts in Belém",
+  "city": "LIS",
+  "neighbourhood": "Belém",
+  "tags": [
+   "food"
+  ],
+  "duration_min": 45,
+  "price_cents_per_person": 800,
+  "opening_hours": {
+   "1": [
+    [
+     "08:00",
+     "20:00"
+    ]
+   ],
+   "2": [
+    [
+     "08:00",
+     "20:00"
+    ]
+   ],
+   "3": [
+    [
+     "08:00",
+     "20:00"
+    ]
+   ],
+   "4": [
+    [
+     "08:00",
+     "20:00"
+    ]
+   ],
+   "5": [
+    [
+     "08:00",
+     "20:00"
+    ]
+   ],
+   "6": [
+    [
+     "08:00",
+     "20:00"
+    ]
+   ],
+   "7": [
+    [
+     "08:00",
+     "20:00"
+    ]
+   ]
+  },
+  "step_free": true
+ },
+ {
+  "id": "AC-LIS-BEL4",
+  "name": "MAAT museum",
+  "city": "LIS",
+  "neighbourhood": "Belém",
+  "tags": [
+   "museum",
+   "art",
+   "architecture"
+  ],
+  "duration_min": 120,
+  "price_cents_per_person": 1100,
+  "opening_hours": {
+   "1": [
+    [
+     "10:00",
+     "19:00"
+    ]
+   ],
+   "3": [
+    [
+     "10:00",
+     "19:00"
+    ]
+   ],
+   "4": [
+    [
+     "10:00",
+     "19:00"
+    ]
+   ],
+   "5": [
+    [
+     "10:00",
+     "19:00"
+    ]
+   ],
+   "6": [
+    [
+     "10:00",
+     "19:00"
+    ]
+   ],
+   "7": [
+    [
+     "10:00",
+     "19:00"
+    ]
+   ]
+  },
+  "step_free": true
+ },
+ {
+  "id": "AC-LIS-BEL5",
+  "name": "National Coach Museum",
+  "city": "LIS",
+  "neighbourhood": "Belém",
+  "tags": [
+   "museum",
+   "history",
+   "family"
+  ],
+  "duration_min": 90,
+  "price_cents_per_person": 800,
+  "opening_hours": {
+   "2": [
+    [
+     "10:00",
+     "18:00"
+    ]
+   ],
+   "3": [
+    [
+     "10:00",
+     "18:00"
+    ]
+   ],
+   "4": [
+    [
+     "10:00",
+     "18:00"
+    ]
+   ],
+   "5": [
+    [
+     "10:00",
+     "18:00"
+    ]
+   ],
+   "6": [
+    [
+     "10:00",
+     "18:00"
+    ]
+   ],
+   "7": [
+    [
+     "10:00",
+     "18:00"
+    ]
+   ]
+  },
+  "step_free": true
+ },
+ {
+  "id": "AC-LIS-AZU1",
+  "name": "Tile Museum",
+  "city": "LIS",
+  "neighbourhood": "Alfama",
+  "tags": [
+   "museum",
+   "art",
+   "history"
+  ],
+  "duration_min": 120,
+  "price_cents_per_person": 800,
+  "opening_hours": {
+   "2": [
+    [
+     "10:00",
+     "18:00"
+    ]
+   ],
+   "3": [
+    [
+     "10:00",
+     "18:00"
+    ]
+   ],
+   "4": [
+    [
+     "10:00",
+     "18:00"
+    ]
+   ],
+   "5": [
+    [
+     "10:00",
+     "18:00"
+    ]
+   ],
+   "6": [
+    [
+     "10:00",
+     "18:00"
+    ]
+   ],
+   "7": [
+    [
+     "10:00",
+     "18:00"
+    ]
+   ]
+  },
+  "step_free": true
+ },
+ {
+  "id": "AC-LIS-RIV1",
+  "name": "Tagus sunset cruise",
+  "city": "LIS",
+  "neighbourhood": "Belém",
+  "tags": [
+   "outdoors",
+   "viewpoints",
+   "tour"
+  ],
+  "duration_min": 120,
+  "price_cents_per_person": 3200,
+  "opening_hours": {
+   "1": [
+    [
+     "16:00",
+     "21:00"
+    ]
+   ],
+   "2": [
+    [
+     "16:00",
+     "21:00"
+    ]
+   ],
+   "3": [
+    [
+     "16:00",
+     "21:00"
+    ]
+   ],
+   "4": [
+    [
+     "16:00",
+     "21:00"
+    ]
+   ],
+   "5": [
+    [
+     "16:00",
+     "21:00"
+    ]
+   ],
+   "6": [
+    [
+     "16:00",
+     "21:00"
+    ]
+   ],
+   "7": [
+    [
+     "16:00",
+     "21:00"
+    ]
+   ]
+  },
+  "step_free": false
+ },
+ {
+  "id": "AC-LIS-COOK1",
+  "name": "Portuguese cooking class",
+  "city": "LIS",
+  "neighbourhood": "Chiado",
+  "tags": [
+   "food",
+   "family"
+  ],
+  "duration_min": 180,
+  "price_cents_per_person": 7500,
+  "opening_hours": {
+   "1": [
+    [
+     "10:00",
+     "19:00"
+    ]
+   ],
+   "2": [
+    [
+     "10:00",
+     "19:00"
+    ]
+   ],
+   "3": [
+    [
+     "10:00",
+     "19:00"
+    ]
+   ],
+   "4": [
+    [
+     "10:00",
+     "19:00"
+    ]
+   ],
+   "5": [
+    [
+     "10:00",
+     "19:00"
+    ]
+   ],
+   "6": [
+    [
+     "10:00",
+     "19:00"
+    ]
+   ]
+  },
+  "step_free": true
+ },
+ {
+  "id": "AC-ROM-COL1",
+  "name": "Colosseum and Forum",
+  "city": "ROM",
+  "neighbourhood": "Monti",
+  "tags": [
+   "history",
+   "architecture",
+   "tour"
+  ],
+  "duration_min": 180,
+  "price_cents_per_person": 2400,
+  "opening_hours": {
+   "1": [
+    [
+     "09:00",
+     "19:00"
+    ]
+   ],
+   "2": [
+    [
+     "09:00",
+     "19:00"
+    ]
+   ],
+   "3": [
+    [
+     "09:00",
+     "19:00"
+    ]
+   ],
+   "4": [
+    [
+     "09:00",
+     "19:00"
+    ]
+   ],
+   "5": [
+    [
+     "09:00",
+     "19:00"
+    ]
+   ],
+   "6": [
+    [
+     "09:00",
+     "19:00"
+    ]
+   ],
+   "7": [
+    [
+     "09:00",
+     "19:00"
+    ]
+   ]
+  },
+  "step_free": false
+ },
+ {
+  "id": "AC-ROM-PAN1",
+  "name": "Pantheon",
+  "city": "ROM",
+  "neighbourhood": "Centro Storico",
+  "tags": [
+   "history",
+   "architecture",
+   "old_town"
+  ],
+  "duration_min": 45,
+  "price_cents_per_person": 500,
+  "opening_hours": {
+   "1": [
+    [
+     "09:00",
+     "19:00"
+    ]
+   ],
+   "2": [
+    [
+     "09:00",
+     "19:00"
+    ]
+   ],
+   "3": [
+    [
+     "09:00",
+     "19:00"
+    ]
+   ],
+   "4": [
+    [
+     "09:00",
+     "19:00"
+    ]
+   ],
+   "5": [
+    [
+     "09:00",
+     "19:00"
+    ]
+   ],
+   "6": [
+    [
+     "09:00",
+     "19:00"
+    ]
+   ],
+   "7": [
+    [
+     "09:00",
+     "19:00"
+    ]
+   ]
+  },
+  "step_free": true
+ },
+ {
+  "id": "AC-ROM-VAT1",
+  "name": "Vatican Museums",
+  "city": "ROM",
+  "neighbourhood": "Prati",
+  "tags": [
+   "museum",
+   "art"
+  ],
+  "duration_min": 210,
+  "price_cents_per_person": 2500,
+  "opening_hours": {
+   "1": [
+    [
+     "09:00",
+     "18:00"
+    ]
+   ],
+   "2": [
+    [
+     "09:00",
+     "18:00"
+    ]
+   ],
+   "3": [
+    [
+     "09:00",
+     "18:00"
+    ]
+   ],
+   "4": [
+    [
+     "09:00",
+     "18:00"
+    ]
+   ],
+   "5": [
+    [
+     "09:00",
+     "18:00"
+    ]
+   ],
+   "6": [
+    [
+     "09:00",
+     "18:00"
+    ]
+   ]
+  },
+  "step_free": true
+ },
+ {
+  "id": "AC-ROM-BOR1",
+  "name": "Borghese Gallery",
+  "city": "ROM",
+  "neighbourhood": "Centro Storico",
+  "tags": [
+   "museum",
+   "art"
+  ],
+  "duration_min": 120,
+  "price_cents_per_person": 1900,
+  "opening_hours": {
+   "2": [
+    [
+     "09:00",
+     "19:00"
+    ]
+   ],
+   "3": [
+    [
+     "09:00",
+     "19:00"
+    ]
+   ],
+   "4": [
+    [
+     "09:00",
+     "19:00"
+    ]
+   ],
+   "5": [
+    [
+     "09:00",
+     "19:00"
+    ]
+   ],
+   "6": [
+    [
+     "09:00",
+     "19:00"
+    ]
+   ],
+   "7": [
+    [
+     "09:00",
+     "19:00"
+    ]
+   ]
+  },
+  "step_free": true
+ },
+ {
+  "id": "AC-ROM-TRA1",
+  "name": "Trastevere food tour",
+  "city": "ROM",
+  "neighbourhood": "Trastevere",
+  "tags": [
+   "food",
+   "old_town",
+   "tour"
+  ],
+  "duration_min": 180,
+  "price_cents_per_person": 7000,
+  "opening_hours": {
+   "1": [
+    [
+     "17:00",
+     "22:00"
+    ]
+   ],
+   "2": [
+    [
+     "17:00",
+     "22:00"
+    ]
+   ],
+   "3": [
+    [
+     "17:00",
+     "22:00"
+    ]
+   ],
+   "4": [
+    [
+     "17:00",
+     "22:00"
+    ]
+   ],
+   "5": [
+    [
+     "17:00",
+     "22:00"
+    ]
+   ],
+   "6": [
+    [
+     "17:00",
+     "22:00"
+    ]
+   ],
+   "7": [
+    [
+     "17:00",
+     "22:00"
+    ]
+   ]
+  },
+  "step_free": false
+ },
+ {
+  "id": "AC-ROM-TRA2",
+  "name": "Trattoria dinner",
+  "city": "ROM",
+  "neighbourhood": "Trastevere",
+  "tags": [
+   "food"
+  ],
+  "duration_min": 105,
+  "price_cents_per_person": 4000,
+  "opening_hours": {
+   "1": [
+    [
+     "18:00",
+     "23:00"
+    ]
+   ],
+   "2": [
+    [
+     "18:00",
+     "23:00"
+    ]
+   ],
+   "3": [
+    [
+     "18:00",
+     "23:00"
+    ]
+   ],
+   "4": [
+    [
+     "18:00",
+     "23:00"
+    ]
+   ],
+   "5": [
+    [
+     "18:00",
+     "23:00"
+    ]
+   ],
+   "6": [
+    [
+     "18:00",
+     "23:00"
+    ]
+   ],
+   "7": [
+    [
+     "18:00",
+     "23:00"
+    ]
+   ]
+  },
+  "step_free": true
+ },
+ {
+  "id": "AC-ROM-NAV1",
+  "name": "Piazza Navona evening walk",
+  "city": "ROM",
+  "neighbourhood": "Centro Storico",
+  "tags": [
+   "old_town",
+   "history"
+  ],
+  "duration_min": 60,
+  "price_cents_per_person": 0,
+  "opening_hours": {
+   "1": [
+    [
+     "07:00",
+     "23:00"
+    ]
+   ],
+   "2": [
+    [
+     "07:00",
+     "23:00"
+    ]
+   ],
+   "3": [
+    [
+     "07:00",
+     "23:00"
+    ]
+   ],
+   "4": [
+    [
+     "07:00",
+     "23:00"
+    ]
+   ],
+   "5": [
+    [
+     "07:00",
+     "23:00"
+    ]
+   ],
+   "6": [
+    [
+     "07:00",
+     "23:00"
+    ]
+   ],
+   "7": [
+    [
+     "07:00",
+     "23:00"
+    ]
+   ]
+  },
+  "step_free": true
+ },
+ {
+  "id": "AC-ROM-JAZ1",
+  "name": "Monti jazz club",
+  "city": "ROM",
+  "neighbourhood": "Monti",
+  "tags": [
+   "music",
+   "nightlife"
+  ],
+  "duration_min": 150,
+  "price_cents_per_person": 2500,
+  "opening_hours": {
+   "3": [
+    [
+     "20:00",
+     "23:59"
+    ]
+   ],
+   "4": [
+    [
+     "20:00",
+     "23:59"
+    ]
+   ],
+   "5": [
+    [
+     "20:00",
+     "23:59"
+    ]
+   ],
+   "6": [
+    [
+     "20:00",
+     "23:59"
+    ]
+   ],
+   "7": [
+    [
+     "20:00",
+     "23:59"
+    ]
+   ]
+  },
+  "step_free": false
+ },
+ {
+  "id": "AC-ROM-GIA1",
+  "name": "Gianicolo viewpoint",
+  "city": "ROM",
+  "neighbourhood": "Trastevere",
+  "tags": [
+   "viewpoints",
+   "outdoors"
+  ],
+  "duration_min": 60,
+  "price_cents_per_person": 0,
+  "opening_hours": {
+   "1": [
+    [
+     "07:00",
+     "22:00"
+    ]
+   ],
+   "2": [
+    [
+     "07:00",
+     "22:00"
+    ]
+   ],
+   "3": [
+    [
+     "07:00",
+     "22:00"
+    ]
+   ],
+   "4": [
+    [
+     "07:00",
+     "22:00"
+    ]
+   ],
+   "5": [
+    [
+     "07:00",
+     "22:00"
+    ]
+   ],
+   "6": [
+    [
+     "07:00",
+     "22:00"
+    ]
+   ],
+   "7": [
+    [
+     "07:00",
+     "22:00"
+    ]
+   ]
+  },
+  "step_free": true
+ },
+ {
+  "id": "AC-ROM-TES1",
+  "name": "Testaccio market lunch",
+  "city": "ROM",
+  "neighbourhood": "Testaccio",
+  "tags": [
+   "food",
+   "shopping"
+  ],
+  "duration_min": 90,
+  "price_cents_per_person": 2000,
+  "opening_hours": {
+   "1": [
+    [
+     "08:00",
+     "15:00"
+    ]
+   ],
+   "2": [
+    [
+     "08:00",
+     "15:00"
+    ]
+   ],
+   "3": [
+    [
+     "08:00",
+     "15:00"
+    ]
+   ],
+   "4": [
+    [
+     "08:00",
+     "15:00"
+    ]
+   ],
+   "5": [
+    [
+     "08:00",
+     "15:00"
+    ]
+   ],
+   "6": [
+    [
+     "08:00",
+     "15:00"
+    ]
+   ]
+  },
+  "step_free": true
+ },
+ {
+  "id": "AC-NYC-MET1",
+  "name": "Metropolitan Museum",
+  "city": "NYC",
+  "neighbourhood": "Midtown",
+  "tags": [
+   "museum",
+   "art",
+   "history"
+  ],
+  "duration_min": 180,
+  "price_cents_per_person": 3000,
+  "opening_hours": {
+   "1": [
+    [
+     "10:00",
+     "17:00"
+    ]
+   ],
+   "2": [
+    [
+     "10:00",
+     "17:00"
+    ]
+   ],
+   "4": [
+    [
+     "10:00",
+     "17:00"
+    ]
+   ],
+   "5": [
+    [
+     "10:00",
+     "17:00"
+    ]
+   ],
+   "6": [
+    [
+     "10:00",
+     "17:00"
+    ]
+   ],
+   "7": [
+    [
+     "10:00",
+     "17:00"
+    ]
+   ]
+  },
+  "step_free": true
+ },
+ {
+  "id": "AC-NYC-SOH1",
+  "name": "SoHo shopping walk",
+  "city": "NYC",
+  "neighbourhood": "SoHo",
+  "tags": [
+   "shopping",
+   "architecture"
+  ],
+  "duration_min": 120,
+  "price_cents_per_person": 0,
+  "opening_hours": {
+   "1": [
+    [
+     "10:00",
+     "20:00"
+    ]
+   ],
+   "2": [
+    [
+     "10:00",
+     "20:00"
+    ]
+   ],
+   "3": [
+    [
+     "10:00",
+     "20:00"
+    ]
+   ],
+   "4": [
+    [
+     "10:00",
+     "20:00"
+    ]
+   ],
+   "5": [
+    [
+     "10:00",
+     "20:00"
+    ]
+   ],
+   "6": [
+    [
+     "10:00",
+     "20:00"
+    ]
+   ],
+   "7": [
+    [
+     "10:00",
+     "20:00"
+    ]
+   ]
+  },
+  "step_free": true
+ },
+ {
+  "id": "AC-BOS-FT1",
+  "name": "Freedom Trail walk",
+  "city": "BOS",
+  "neighbourhood": "North End",
+  "tags": [
+   "history",
+   "tour"
+  ],
+  "duration_min": 150,
+  "price_cents_per_person": 1500,
+  "opening_hours": {
+   "1": [
+    [
+     "09:00",
+     "17:00"
+    ]
+   ],
+   "2": [
+    [
+     "09:00",
+     "17:00"
+    ]
+   ],
+   "3": [
+    [
+     "09:00",
+     "17:00"
+    ]
+   ],
+   "4": [
+    [
+     "09:00",
+     "17:00"
+    ]
+   ],
+   "5": [
+    [
+     "09:00",
+     "17:00"
+    ]
+   ],
+   "6": [
+    [
+     "09:00",
+     "17:00"
+    ]
+   ],
+   "7": [
+    [
+     "09:00",
+     "17:00"
+    ]
+   ]
+  },
+  "step_free": false
+ }
+]

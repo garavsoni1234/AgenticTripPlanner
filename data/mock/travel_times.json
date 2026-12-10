@@ -1,0 +1,25 @@
+{
+ "LIS": {
+  "Alfama|Baixa": 10,
+  "Alfama|Graça": 8,
+  "Alfama|Chiado": 15,
+  "Alfama|Belém": 35,
+  "Alfama|Bairro Alto": 18,
+  "Baixa|Chiado": 6,
+  "Baixa|Graça": 15,
+  "Baixa|Belém": 25,
+  "Bairro Alto|Baixa": 12,
+  "Chiado|Graça": 20,
+  "Belém|Chiado": 25,
+  "Bairro Alto|Chiado": 5,
+  "Belém|Graça": 40,
+  "Bairro Alto|Graça": 22,
+  "Bairro Alto|Belém": 28
+ },
+ "ROM": {
+  "Centro Storico|Trastevere": 18,
+  "Centro Storico|Monti": 15,
+  "Centro Storico|Prati": 20,
+  "Monti|Trastevere": 25
+ }
+}

@@ -1,0 +1,5 @@
+Option A (balanced)    $2,867   one stop, hotel in Baixa
+Option B (cheapest)    $2,636   one stop, boutique hotel in Alfama
+Option C (runner-up)   $3,187   evening departure, hotel in Baixa
+Trade-off in B: a 9-minute-farther hotel to save $231.
+C costs $320 more for better flight times.

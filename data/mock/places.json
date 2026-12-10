@@ -1,0 +1,65 @@
+[
+ {
+  "code": "BOS",
+  "city": "Boston",
+  "country": "US",
+  "airports": [
+   "BOS"
+  ],
+  "daily_spend_cents_per_person": 9000,
+  "neighbourhoods": [
+   "Back Bay",
+   "Beacon Hill",
+   "North End"
+  ]
+ },
+ {
+  "code": "LIS",
+  "city": "Lisbon",
+  "country": "PT",
+  "airports": [
+   "LIS"
+  ],
+  "daily_spend_cents_per_person": 6000,
+  "neighbourhoods": [
+   "Alfama",
+   "Baixa",
+   "Chiado",
+   "Graça",
+   "Belém",
+   "Bairro Alto"
+  ]
+ },
+ {
+  "code": "NYC",
+  "city": "New York",
+  "country": "US",
+  "airports": [
+   "JFK",
+   "EWR"
+  ],
+  "daily_spend_cents_per_person": 11000,
+  "neighbourhoods": [
+   "Midtown",
+   "SoHo",
+   "Harlem",
+   "Brooklyn Heights"
+  ]
+ },
+ {
+  "code": "ROM",
+  "city": "Rome",
+  "country": "IT",
+  "airports": [
+   "FCO"
+  ],
+  "daily_spend_cents_per_person": 7500,
+  "neighbourhoods": [
+   "Centro Storico",
+   "Trastevere",
+   "Monti",
+   "Prati",
+   "Testaccio"
+  ]
+ }
+]

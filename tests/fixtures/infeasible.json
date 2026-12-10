@@ -1,0 +1,3 @@
+{"origin": "BOS", "destination": "LIS", "depart_date": "2027-05-10", "return_date": "2027-05-15",
+ "travellers": {"adults": 2, "children": 0}, "budget_cents": 90000, "interests": ["food", "history"],
+ "raw_request": "5 days in Lisbon from Boston"}

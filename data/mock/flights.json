@@ -1,0 +1,520 @@
+{
+ "weekend_days": [
+  5,
+  6,
+  7
+ ],
+ "weekend_multiplier": 1.15,
+ "schedules": [
+  {
+   "id": "FL-TP218",
+   "carrier": "TAP",
+   "flight_numbers": [
+    "TP218"
+   ],
+   "origin": "BOS",
+   "destination": "LIS",
+   "depart_time": "21:40",
+   "arrive_time": "08:50",
+   "arrive_day_offset": 1,
+   "duration_min": 370,
+   "stops": 0,
+   "stop_airports": [],
+   "days_of_week": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "valid_from": "2027-04-01",
+   "valid_to": "2027-06-30",
+   "base_fare_cents": 42000
+  },
+  {
+   "id": "FL-DL264",
+   "carrier": "Delta",
+   "flight_numbers": [
+    "DL264"
+   ],
+   "origin": "BOS",
+   "destination": "LIS",
+   "depart_time": "18:55",
+   "arrive_time": "06:30",
+   "arrive_day_offset": 1,
+   "duration_min": 395,
+   "stops": 0,
+   "stop_airports": [],
+   "days_of_week": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "valid_from": "2027-04-01",
+   "valid_to": "2027-06-30",
+   "base_fare_cents": 49000
+  },
+  {
+   "id": "FL-FI630",
+   "carrier": "Icelandair",
+   "flight_numbers": [
+    "FI630",
+    "FI550"
+   ],
+   "origin": "BOS",
+   "destination": "LIS",
+   "depart_time": "17:00",
+   "arrive_time": "09:30",
+   "arrive_day_offset": 1,
+   "duration_min": 690,
+   "stops": 1,
+   "stop_airports": [
+    "KEF"
+   ],
+   "days_of_week": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "valid_from": "2027-04-01",
+   "valid_to": "2027-06-30",
+   "base_fare_cents": 26000
+  },
+  {
+   "id": "FL-S4222",
+   "carrier": "Azores Airlines",
+   "flight_numbers": [
+    "S4222",
+    "S4129"
+   ],
+   "origin": "BOS",
+   "destination": "LIS",
+   "depart_time": "20:15",
+   "arrive_time": "12:40",
+   "arrive_day_offset": 1,
+   "duration_min": 685,
+   "stops": 1,
+   "stop_airports": [
+    "PDL"
+   ],
+   "days_of_week": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "valid_from": "2027-04-01",
+   "valid_to": "2027-06-30",
+   "base_fare_cents": 27500
+  },
+  {
+   "id": "FL-AF333",
+   "carrier": "Air France",
+   "flight_numbers": [
+    "AF333",
+    "AF1024"
+   ],
+   "origin": "BOS",
+   "destination": "LIS",
+   "depart_time": "06:15",
+   "arrive_time": "23:05",
+   "arrive_day_offset": 0,
+   "duration_min": 710,
+   "stops": 1,
+   "stop_airports": [
+    "CDG"
+   ],
+   "days_of_week": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "valid_from": "2027-04-01",
+   "valid_to": "2027-06-30",
+   "base_fare_cents": 31000
+  },
+  {
+   "id": "FL-BA212",
+   "carrier": "British Airways",
+   "flight_numbers": [
+    "BA212",
+    "BA502"
+   ],
+   "origin": "BOS",
+   "destination": "LIS",
+   "depart_time": "19:30",
+   "arrive_time": "12:15",
+   "arrive_day_offset": 1,
+   "duration_min": 705,
+   "stops": 1,
+   "stop_airports": [
+    "LHR"
+   ],
+   "days_of_week": [
+    1,
+    3,
+    5,
+    7
+   ],
+   "valid_from": "2027-04-01",
+   "valid_to": "2027-06-30",
+   "base_fare_cents": 38000
+  },
+  {
+   "id": "FL-TP217",
+   "carrier": "TAP",
+   "flight_numbers": [
+    "TP217"
+   ],
+   "origin": "LIS",
+   "destination": "BOS",
+   "depart_time": "12:30",
+   "arrive_time": "15:20",
+   "arrive_day_offset": 0,
+   "duration_min": 470,
+   "stops": 0,
+   "stop_airports": [],
+   "days_of_week": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "valid_from": "2027-04-01",
+   "valid_to": "2027-06-30",
+   "base_fare_cents": 40000
+  },
+  {
+   "id": "FL-DL265",
+   "carrier": "Delta",
+   "flight_numbers": [
+    "DL265"
+   ],
+   "origin": "LIS",
+   "destination": "BOS",
+   "depart_time": "09:45",
+   "arrive_time": "12:20",
+   "arrive_day_offset": 0,
+   "duration_min": 455,
+   "stops": 0,
+   "stop_airports": [],
+   "days_of_week": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "valid_from": "2027-04-01",
+   "valid_to": "2027-06-30",
+   "base_fare_cents": 47000
+  },
+  {
+   "id": "FL-TP219",
+   "carrier": "TAP",
+   "flight_numbers": [
+    "TP219"
+   ],
+   "origin": "LIS",
+   "destination": "BOS",
+   "depart_time": "20:45",
+   "arrive_time": "23:30",
+   "arrive_day_offset": 0,
+   "duration_min": 465,
+   "stops": 0,
+   "stop_airports": [],
+   "days_of_week": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "valid_from": "2027-04-01",
+   "valid_to": "2027-06-30",
+   "base_fare_cents": 36000
+  },
+  {
+   "id": "FL-FI551",
+   "carrier": "Icelandair",
+   "flight_numbers": [
+    "FI551",
+    "FI631"
+   ],
+   "origin": "LIS",
+   "destination": "BOS",
+   "depart_time": "10:30",
+   "arrive_time": "19:45",
+   "arrive_day_offset": 0,
+   "duration_min": 855,
+   "stops": 1,
+   "stop_airports": [
+    "KEF"
+   ],
+   "days_of_week": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "valid_from": "2027-04-01",
+   "valid_to": "2027-06-30",
+   "base_fare_cents": 24000
+  },
+  {
+   "id": "FL-S4128",
+   "carrier": "Azores Airlines",
+   "flight_numbers": [
+    "S4128",
+    "S4221"
+   ],
+   "origin": "LIS",
+   "destination": "BOS",
+   "depart_time": "06:40",
+   "arrive_time": "15:10",
+   "arrive_day_offset": 0,
+   "duration_min": 810,
+   "stops": 1,
+   "stop_airports": [
+    "PDL"
+   ],
+   "days_of_week": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "valid_from": "2027-04-01",
+   "valid_to": "2027-06-30",
+   "base_fare_cents": 25000
+  },
+  {
+   "id": "FL-AF1025",
+   "carrier": "Air France",
+   "flight_numbers": [
+    "AF1025",
+    "AF334"
+   ],
+   "origin": "LIS",
+   "destination": "BOS",
+   "depart_time": "13:55",
+   "arrive_time": "23:35",
+   "arrive_day_offset": 0,
+   "duration_min": 880,
+   "stops": 1,
+   "stop_airports": [
+    "CDG"
+   ],
+   "days_of_week": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "valid_from": "2027-04-01",
+   "valid_to": "2027-06-30",
+   "base_fare_cents": 29000
+  },
+  {
+   "id": "FL-AZ611",
+   "carrier": "ITA",
+   "flight_numbers": [
+    "AZ611"
+   ],
+   "origin": "JFK",
+   "destination": "FCO",
+   "depart_time": "17:30",
+   "arrive_time": "07:45",
+   "arrive_day_offset": 1,
+   "duration_min": 495,
+   "stops": 0,
+   "stop_airports": [],
+   "days_of_week": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "valid_from": "2027-04-01",
+   "valid_to": "2027-06-30",
+   "base_fare_cents": 52000
+  },
+  {
+   "id": "FL-UA040",
+   "carrier": "United",
+   "flight_numbers": [
+    "UA040"
+   ],
+   "origin": "EWR",
+   "destination": "FCO",
+   "depart_time": "18:10",
+   "arrive_time": "08:35",
+   "arrive_day_offset": 1,
+   "duration_min": 505,
+   "stops": 0,
+   "stop_airports": [],
+   "days_of_week": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "valid_from": "2027-04-01",
+   "valid_to": "2027-06-30",
+   "base_fare_cents": 55000
+  },
+  {
+   "id": "FL-TP208",
+   "carrier": "TAP",
+   "flight_numbers": [
+    "TP208",
+    "TP836"
+   ],
+   "origin": "EWR",
+   "destination": "FCO",
+   "depart_time": "19:00",
+   "arrive_time": "14:20",
+   "arrive_day_offset": 1,
+   "duration_min": 800,
+   "stops": 1,
+   "stop_airports": [
+    "LIS"
+   ],
+   "days_of_week": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "valid_from": "2027-04-01",
+   "valid_to": "2027-06-30",
+   "base_fare_cents": 33000
+  },
+  {
+   "id": "FL-AZ610",
+   "carrier": "ITA",
+   "flight_numbers": [
+    "AZ610"
+   ],
+   "origin": "FCO",
+   "destination": "JFK",
+   "depart_time": "10:15",
+   "arrive_time": "13:50",
+   "arrive_day_offset": 0,
+   "duration_min": 575,
+   "stops": 0,
+   "stop_airports": [],
+   "days_of_week": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "valid_from": "2027-04-01",
+   "valid_to": "2027-06-30",
+   "base_fare_cents": 50000
+  },
+  {
+   "id": "FL-UA041",
+   "carrier": "United",
+   "flight_numbers": [
+    "UA041"
+   ],
+   "origin": "FCO",
+   "destination": "EWR",
+   "depart_time": "11:00",
+   "arrive_time": "14:45",
+   "arrive_day_offset": 0,
+   "duration_min": 585,
+   "stops": 0,
+   "stop_airports": [],
+   "days_of_week": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "valid_from": "2027-04-01",
+   "valid_to": "2027-06-30",
+   "base_fare_cents": 53000
+  },
+  {
+   "id": "FL-TP835",
+   "carrier": "TAP",
+   "flight_numbers": [
+    "TP835",
+    "TP209"
+   ],
+   "origin": "FCO",
+   "destination": "EWR",
+   "depart_time": "07:30",
+   "arrive_time": "17:40",
+   "arrive_day_offset": 0,
+   "duration_min": 970,
+   "stops": 1,
+   "stop_airports": [
+    "LIS"
+   ],
+   "days_of_week": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "valid_from": "2027-04-01",
+   "valid_to": "2027-06-30",
+   "base_fare_cents": 31000
+  }
+ ]
+}
