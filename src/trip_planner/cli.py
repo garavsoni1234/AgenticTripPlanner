@@ -6,10 +6,12 @@ import argparse
 import datetime as dt
 import json
 import logging
+import os
 import sqlite3
 import sys
+from pathlib import Path
 
-from . import coordinator, db, render
+from . import claude_code, coordinator, db, live, render
 from .agents import activity as activity_agent
 from .agents import base, intake
 from .agents import flight as flight_agent
@@ -30,6 +32,7 @@ from .tools import mock
 
 EXIT_OK, EXIT_ERROR, EXIT_API, EXIT_NO_PLAN, EXIT_COST, EXIT_INTERRUPTED = 0, 1, 3, 4, 5, 130
 BILLING_NOTE = "Planning calls the Claude API, which is billed per token."
+PLAN_NOTE = "Planning runs through your Claude Code sign-in and counts against your plan's usage limits."
 
 
 class CliError(Exception):
@@ -88,6 +91,8 @@ def build_parser() -> argparse.ArgumentParser:
     p = sub.add_parser("choose", help="approve an option")
     p.add_argument("id")
     p.add_argument("itinerary", help="letter or itinerary ID")
+    p = sub.add_parser("serve", help="open the web interface on this computer")
+    p.add_argument("--port", type=int, default=8000)
     p = sub.add_parser("export", help="export an itinerary as Markdown")
     p.add_argument("id")
     p.add_argument("--itinerary", help="letter or itinerary ID")
@@ -105,8 +110,22 @@ class App:
             self.config.storage.db_path = args.db
         if args.data_dir:
             self.config.data.mock_dir = args.data_dir
-        self.data = load_data(self.config.data.mock_dir)
-        self._llm = llm
+        self.sample = load_data(self.config.data.mock_dir)
+        source = self.config.data.source
+        self.api_key = os.environ.get(live.KEY_ENV)
+        self.live = source == "live" or (source == "auto" and bool(self.api_key))
+        if self.live:
+            if not self.api_key:
+                raise ConfigError(f"live data needs the {live.KEY_ENV} environment variable")
+            world = Path(self.config.data.mock_dir).parent / "world_places.json"
+            self.sample = live.with_world_places(self.sample, world)
+        self.data = self.sample
+        self._llm = self.llm_override = llm
+        self.claude_binary = None
+        if llm is None and self.config.api.backend != "api":
+            self.claude_binary = claude_code.find_binary()
+            if not self.claude_binary and self.config.api.backend == "claude_code":
+                raise ConfigError("Claude Code was not found; set CLAUDE_BIN to its path")
         self._conn = None
         self._noted = False
 
@@ -115,7 +134,10 @@ class App:
     @property
     def llm(self):
         if self._llm is None:
-            self._llm = AnthropicLLM(self.config)
+            if self.claude_binary:
+                self._llm = claude_code.ClaudeCodeLLM(self.config, self.claude_binary)
+            else:
+                self._llm = AnthropicLLM(self.config)
         return self._llm
 
     @property
@@ -139,8 +161,18 @@ class App:
 
     def note_billing(self):
         if not self._noted:
-            self.out(BILLING_NOTE)
+            self.out(PLAN_NOTE if self.claude_binary else BILLING_NOTE)
             self._noted = True
+
+    def load_travel_data(self, brief: TripBrief, announce: bool = True):
+        """Fetch live flights and hotels for this brief, if live data is on."""
+        if not self.live:
+            if announce:
+                self.out(f"Using sample travel data. Set {live.KEY_ENV} for live flights and hotels.")
+            return
+        if announce:
+            self.out("Searching live flights and hotels...")
+        self.data = live.load_live(self.sample, brief, live.SerpApi(self.api_key, self.conn))
 
     def agent_context(self) -> base.AgentContext:
         return base.AgentContext(self.llm, self.config, self.data, RunBudget.from_config(self.config))
@@ -199,7 +231,7 @@ class App:
             brief, missing = intake.complete(output.brief, prefs, self.config.costs.include_daily_spend, request)
             if brief:
                 return brief
-            questions = intake.questions_for(missing, output.questions)
+            questions = intake.questions_for(missing, output.questions, self.city_names())
             if no_input or rounds >= self.config.limits.max_intake_rounds:
                 raise CliError("still missing: " + ", ".join(missing))
             for q in questions:
@@ -213,6 +245,9 @@ class App:
                 ctx, today=self.today, request=request, transcript=transcript,
                 draft=output.brief, preferences=prefs)
 
+    def city_names(self) -> list[str]:
+        return [p.city for p in self.data.places.values()]
+
     def revised(self, brief: TripBrief, change: str) -> TripBrief:
         output = intake.revise(
             self.agent_context(), today=self.today, change=change, brief=brief, preferences=self.preferences())
@@ -224,12 +259,16 @@ class App:
             raise CliError("that change left the brief incomplete: " + ", ".join(missing))
         return new
 
-    def confirm_accessibility(self, old: TripBrief, new: TripBrief) -> bool:
+    @staticmethod
+    def removes_accessibility(old: TripBrief, new: TripBrief) -> bool:
         def needs(b):
             return {(c.kind, c.tag) for c in b.hard
                     if c.kind == ConstraintKind.accessibility or c.tag == "step_free"}
 
-        if needs(old) <= needs(new):
+        return not needs(old) <= needs(new)
+
+    def confirm_accessibility(self, old: TripBrief, new: TripBrief) -> bool:
+        if not self.removes_accessibility(old, new):
             return True
         return self.ask("This removes an accessibility requirement. Continue? [y/N]") == "y"
 
@@ -274,7 +313,9 @@ class App:
         return EXIT_OK
 
     def debug(self) -> int:
-        brief, ctx = self.trip(self.args.id).brief, self.agent_context()
+        brief = self.trip(self.args.id).brief
+        self.load_travel_data(brief, announce=False)
+        ctx = self.agent_context()
         outbound = mock.search_flights(self.data, brief.origin, brief.destination, brief.depart_date)
         arrivals = list(dict.fromkeys(f.arrive_date for f in outbound)) or [brief.depart_date]
         resolved = []
@@ -301,7 +342,9 @@ class App:
     # --- negotiation ---
 
     def run_negotiation(self, trip_id: str, brief: TripBrief, progress: bool = True):
-        self.note_billing() if progress else None
+        if progress:
+            self.note_billing()
+        self.load_travel_data(brief, announce=progress)
         deps = coordinator.Deps(self.config, self.data, self.conn, self.llm, self.today)
         return coordinator.negotiate(trip_id, brief, deps, self.out if progress else None)
 
@@ -333,7 +376,7 @@ class App:
         if run is None or run["trip_id"] != trip.id:
             raise CliError(f"no run {self.args.run} for trip {trip.id}")
         for event in runs.events(run["id"]):
-            self.out(render.history_line(event))
+            self.out(render.history_line(event, self.data))
         return EXIT_OK
 
     # --- interactive planning ---
@@ -432,23 +475,34 @@ class App:
         self.out(f"Chose option {chosen.letter} for {trip.title}.")
         return EXIT_OK
 
-    def export(self) -> int:
-        trip = self.trip(self.args.id)
-        wanted = self.args.itinerary or trip.chosen_itinerary_id or "A"
-        chosen = self.find_itinerary(trip, wanted)
+    def export_text(self, trip: db.Trip, wanted: str | None = None) -> str:
+        chosen = self.find_itinerary(trip, wanted or trip.chosen_itinerary_id or "A")
         run_brief = trip.brief
         row = self.conn.execute(
             "SELECT r.brief_json FROM itineraries i JOIN negotiation_runs r ON r.id = i.run_id WHERE i.id = ?",
             (chosen.id,)).fetchone()
         if row:
             run_brief = TripBrief.model_validate_json(row[0])
-        text = render.markdown(trip.title, trip.status, run_brief, chosen, self.data)
+        return render.markdown(trip.title, trip.status, run_brief, chosen, self.data)
+
+    def export(self) -> int:
+        text = self.export_text(self.trip(self.args.id), self.args.itinerary)
         if self.args.output:
             with open(self.args.output, "w", encoding="utf-8") as handle:
                 handle.write(text)
             self.out(f"Wrote {self.args.output}.")
         else:
             self.stdout.write(text)
+        return EXIT_OK
+
+    def serve(self) -> int:
+        from . import web
+
+        self.out(f"Trip planner is running at http://127.0.0.1:{self.args.port} (this computer only). Ctrl-C stops it.")
+        try:
+            web.serve(self.args, self.args.port, self.llm_override, self.today)
+        except KeyboardInterrupt:
+            pass
         return EXIT_OK
 
     def run(self) -> int:
@@ -486,7 +540,7 @@ def main(argv=None, *, llm=None, today=None, stdin=None, stdout=None) -> int:
         if args.command in ("brief", "plan", "revise"):
             return fail(f"your request could not be processed; please rephrase it. ({e})", EXIT_ERROR)
         return fail(str(e), EXIT_API)
-    except LLMError as e:
+    except (LLMError, live.LiveDataError) as e:
         return fail(str(e), EXIT_API)
     except CostLimitReached as e:
         return fail(str(e), EXIT_COST)

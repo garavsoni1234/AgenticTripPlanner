@@ -95,6 +95,7 @@ def stay_option(s: Stay, check_in: dt.date, check_out: dt.date, guests: int = 1)
         rating=s.rating,
         minutes_to_center=s.minutes_to_center,
         features=s.features,
+        unknown_features=s.unknown_features,
         check_in_from=s.check_in_from,
         check_in_until=s.check_in_until,
         check_out_by=s.check_out_by,
@@ -178,7 +179,7 @@ def lookup_place(data: MockData, query: str) -> list[dict]:
     q = query.strip().casefold()
     matches = [
         p for p in data.places.values()
-        if q and (q in p.city.casefold() or q == p.code.casefold() or q in [a.casefold() for a in p.airports])
+        if q and (q in p.city.casefold() or p.city.casefold() in q or q == p.code.casefold() or q in [a.casefold() for a in p.airports])
     ]
     return [{"code": p.code, "city": p.city, "country": p.country, "airports": p.airports} for p in matches[:5]]
 

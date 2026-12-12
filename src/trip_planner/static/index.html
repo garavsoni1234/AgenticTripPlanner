@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trip planner</title>
+<link rel="icon" href="data:,">
+<style>
+  :root {
+    --bg: #f7f6f3; --card: #fff; --ink: #1f2328; --muted: #6b7280; --line: #e3e1db;
+    --accent: #1d5fd1; --accent-ink: #fff; --good: #1a7f4b; --bad: #b42318; --soft: #eef3fc;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #16181b; --card: #1f2226; --ink: #e8e8e6; --muted: #9aa0a6; --line: #34383d;
+      --accent: #6ea0ff; --accent-ink: #0b1220; --good: #5ac28b; --bad: #ff8a80; --soft: #222c3d;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 system-ui, sans-serif; }
+  header { display: flex; align-items: baseline; gap: 12px; padding: 16px 24px; border-bottom: 1px solid var(--line); }
+  header h1 { margin: 0; font-size: 20px; cursor: pointer; }
+  header span { color: var(--muted); font-size: 14px; }
+  main { max-width: 1040px; margin: 0 auto; padding: 24px; }
+  section[hidden] { display: none; }
+  h2 { margin: 0 0 4px; font-size: 22px; }
+  p.lead { margin: 0 0 16px; color: var(--muted); }
+  textarea, input[type=text] {
+    width: 100%; padding: 10px 12px; font: inherit; color: inherit; background: var(--card);
+    border: 1px solid var(--line); border-radius: 8px;
+  }
+  textarea { min-height: 110px; resize: vertical; }
+  button {
+    font: inherit; padding: 9px 16px; border-radius: 8px; border: 1px solid var(--line);
+    background: var(--card); color: var(--ink); cursor: pointer;
+  }
+  button.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 600; }
+  button.link { border: 0; background: none; color: var(--accent); padding: 4px 0; }
+  button:disabled { opacity: .55; cursor: wait; }
+  .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 12px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px; }
+  .error { color: var(--bad); margin-top: 12px; white-space: pre-wrap; }
+  .notice { color: var(--muted); font-size: 14px; margin-top: 8px; }
+  .trips { margin-top: 28px; }
+  .trips li { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--line); }
+  ul.plain { list-style: none; padding: 0; margin: 0; }
+  .question { margin-bottom: 16px; }
+  .question label { display: block; font-weight: 600; margin-bottom: 6px; }
+  .chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+  .chips button { padding: 3px 10px; font-size: 14px; border-radius: 999px; }
+  table.brief { border-collapse: collapse; width: 100%; }
+  table.brief th { text-align: left; color: var(--muted); font-weight: 500; width: 140px; padding: 4px 8px 4px 0; vertical-align: top; }
+  table.brief td { padding: 4px 0; }
+  pre.diff { background: var(--soft); padding: 10px 12px; border-radius: 8px; white-space: pre-wrap; margin: 12px 0 0; font: 14px/1.5 ui-monospace, monospace; }
+  .status { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+  .spinner { width: 16px; height: 16px; border: 2px solid var(--line); border-top-color: var(--accent); border-radius: 50%; animation: spin 1s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .spinner.off { display: none; }
+  .round { margin: 18px 0 6px; font-weight: 700; }
+  .event { padding: 4px 0 4px 12px; border-left: 3px solid var(--line); margin: 2px 0; }
+  .event.minor { color: var(--muted); font-size: 13px; }
+  .event.flight { border-color: #e08a1e; } .event.stay { border-color: #3a9a6a; } .event.activity { border-color: #8a5cd0; }
+  .event.budget, .event.checker { border-color: var(--bad); } .event.coordinator { border-color: var(--accent); }
+  .options { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; align-items: start; }
+  .option h3 { margin: 0; font-size: 18px; }
+  .option .label { color: var(--muted); font-size: 14px; }
+  .option .total { font-size: 30px; font-weight: 700; margin: 6px 0 0; }
+  .option .headline { margin: 2px 0 10px; }
+  .badge { display: inline-block; background: var(--good); color: #fff; font-size: 12px; padding: 1px 8px; border-radius: 999px; margin-left: 6px; }
+  details { border-top: 1px solid var(--line); padding: 8px 0; }
+  summary { cursor: pointer; font-weight: 600; }
+  details table { width: 100%; border-collapse: collapse; margin-top: 6px; }
+  details td:last-child { text-align: right; }
+  details li { margin: 4px 0; }
+  .compromises { margin: 10px 0 0; padding-left: 18px; color: var(--muted); font-size: 14px; }
+  .notes { margin-top: 18px; color: var(--muted); font-size: 14px; }
+</style>
+</head>
+<body>
+<header>
+  <h1 id="home">Trip planner</h1>
+  <span>Runs on this computer only</span>
+</header>
+<main>
+  <section id="describe">
+    <h2>Where do you want to go?</h2>
+    <p class="lead">Describe the trip in your own words: where from and to, dates, who is travelling, budget and what you like.</p>
+    <textarea id="request" placeholder="5 days in Lisbon from Boston, May 14 to 19 2027, 2 adults, $3,000 total, we like food and history"></textarea>
+    <div class="row"><button class="primary" id="start">Start planning</button></div>
+    <div class="error" id="describe-error"></div>
+    <p class="notice" id="data-note"></p>
+    <div class="trips" id="trips-box" hidden>
+      <h2>Saved trips</h2>
+      <ul class="plain" id="trips"></ul>
+    </div>
+  </section>
+
+  <section id="questions" hidden>
+    <h2>A few questions</h2>
+    <p class="lead">The planner needs these before it can start.</p>
+    <div class="card"><form id="question-form"></form></div>
+    <div class="error" id="questions-error"></div>
+  </section>
+
+  <section id="review" hidden>
+    <h2>Check the brief</h2>
+    <p class="lead">This is what the planner understood. Change anything that is wrong.</p>
+    <div class="card">
+      <table class="brief" id="brief-table"></table>
+      <pre class="diff" id="diff" hidden></pre>
+      <div class="row">
+        <input type="text" id="change" placeholder="Describe a change, for example: make it 6 days, or no early flights" style="flex:1; min-width:240px">
+        <button id="apply">Apply change</button>
+      </div>
+    </div>
+    <div class="row"><button class="primary" id="plan">Plan this trip</button><button class="link" id="back-describe">Start over</button></div>
+    <p class="notice" id="plan-note">Planning takes a few minutes and uses your Claude plan.</p>
+    <div class="error" id="review-error"></div>
+  </section>
+
+  <section id="progress" hidden>
+    <h2>The agents are negotiating</h2>
+    <p class="lead">Flights, stays and activities each argue for their best choices. A checker tests every combination against your requirements.</p>
+    <div class="status"><div class="spinner" id="spinner"></div><div id="status-text">Starting</div></div>
+    <div id="events"></div>
+    <div class="error" id="progress-error"></div>
+    <div class="row" id="progress-actions" hidden><button class="primary" id="see-options">See the options</button></div>
+  </section>
+
+  <section id="compare" hidden>
+    <h2 id="compare-title">Your options</h2>
+    <p class="lead" id="compare-lead"></p>
+    <div id="message" class="notice" style="margin:0 0 12px"></div>
+    <div class="options" id="options"></div>
+    <div id="relax-box" hidden class="card" style="margin-top:16px">
+      <strong>Ways to relax a requirement</strong>
+      <div class="row" id="relax"></div>
+    </div>
+    <div class="notes" id="notes"></div>
+    <div class="row">
+      <button id="edit-trip">Change the trip</button>
+      <button id="show-history">How this was negotiated</button>
+      <button class="link" id="new-trip">Plan another trip</button>
+    </div>
+    <div class="error" id="compare-error"></div>
+  </section>
+</main>
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+const SCREENS = ["describe", "questions", "review", "progress", "compare"];
+let draftId = null, tripId = null, source = null;
+
+function el(tag, props, ...kids) {
+  const node = document.createElement(tag);
+  for (const [key, value] of Object.entries(props || {})) {
+    if (key === "class") node.className = value;
+    else if (key.startsWith("on")) node.addEventListener(key.slice(2), value);
+    else node.setAttribute(key, value);
+  }
+  for (const kid of kids.flat()) if (kid != null) node.append(kid);
+  return node;
+}
+
+async function api(path, body, method) {
+  const response = await fetch(path, {
+    method: method || (body === undefined ? "GET" : "POST"),
+    headers: body === undefined ? {} : { "Content-Type": "application/json" },
+    body: body === undefined ? undefined : JSON.stringify(body),
+  });
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(data.error || "Something went wrong (" + response.status + ")");
+  return data;
+}
+
+function show(name) {
+  for (const id of SCREENS) $(id).hidden = id !== name;
+  for (const box of document.querySelectorAll(".error")) box.textContent = "";
+  window.scrollTo(0, 0);
+}
+
+async function busy(button, errorBox, work) {
+  const label = button.textContent;
+  button.disabled = true;
+  button.textContent = "Working...";
+  errorBox.textContent = "";
+  try { await work(); }
+  catch (e) { errorBox.textContent = e.message; }
+  finally { button.disabled = false; button.textContent = label; }
+}
+
+// --- screen 1: describe ---
+
+async function loadTrips() {
+  const trips = await api("/api/trips");
+  $("trips-box").hidden = trips.length === 0;
+  $("trips").replaceChildren(...trips.map((t) => el("li", {},
+    el("span", {}, el("button", { class: "link", onclick: () => openTrip(t.id) }, t.title), " ",
+       el("span", { class: "notice" }, t.status)),
+    el("button", { class: "link", onclick: async () => {
+      if (confirm("Delete " + t.title + "?")) { await api("/api/trips/" + t.id, undefined, "DELETE"); loadTrips(); }
+    } }, "Delete"))));
+}
+
+async function loadInfo() {
+  const info = await api("/api/info");
+  $("data-note").textContent = info.live
+    ? "Live flights and hotels for " + info.cities.length + " cities: " + info.cities.join(", ") + ". Prices are in US dollars."
+    : "Sample data only: you can plan Boston to Lisbon or New York to Rome, April to June 2027, in US dollars. "
+      + "Set a SerpApi key for live flights and hotels in " + "dozens of other cities.";
+}
+
+function home() {
+  closeStream();
+  tripId = draftId = null;
+  history.replaceState(null, "", location.pathname);
+  show("describe");
+  loadTrips().catch(() => {});
+  loadInfo().catch(() => {});
+}
+
+$("home").onclick = home;
+$("back-describe").onclick = home;
+$("new-trip").onclick = home;
+$("start").onclick = () => busy($("start"), $("describe-error"), async () => {
+  handleDraft(await api("/api/drafts", { request: $("request").value }));
+});
+
+// --- screen 2: questions and brief review ---
+
+function handleDraft(d) {
+  draftId = d.draft_id;
+  if (d.status === "questions") return showQuestions(d);
+  showReview(d);
+}
+
+function showQuestions(d) {
+  const form = $("question-form");
+  form.replaceChildren();
+  const inputs = d.questions.map((q) => {
+    const input = el("input", { type: "text", "aria-label": q.question });
+    const chips = el("div", { class: "chips" }, q.choices.map((c) =>
+      el("button", { type: "button", onclick: () => { input.value = c; input.focus(); } }, c)));
+    form.append(el("div", { class: "question" }, el("label", {}, q.question), input, chips));
+    return input;
+  });
+  const submit = el("button", { class: "primary", type: "submit" }, "Continue");
+  form.append(submit);
+  form.onsubmit = (event) => {
+    event.preventDefault();
+    busy(submit, $("questions-error"), async () => {
+      handleDraft(await api("/api/drafts/" + draftId + "/answers", { answers: inputs.map((i) => i.value) }));
+    });
+  };
+  show("questions");
+  if (inputs[0]) inputs[0].focus();
+}
+
+function showReview(d) {
+  $("brief-table").replaceChildren(...d.brief.map((row) => el("tr", {}, el("th", {}, row.label), el("td", {}, row.value))));
+  $("diff").hidden = !d.diff;
+  $("diff").textContent = d.diff;
+  $("change").value = "";
+  show("review");
+}
+
+$("apply").onclick = () => busy($("apply"), $("review-error"), async () => {
+  const change = $("change").value;
+  let d = await api("/api/drafts/" + draftId + "/change", { change });
+  if (d.status === "confirm_accessibility") {
+    if (!confirm("This removes an accessibility requirement:\n\n" + d.diff + "\n\nContinue?")) return;
+    d = await api("/api/drafts/" + draftId + "/change", { change, confirm: true });
+  }
+  showReview(d);
+});
+$("change").addEventListener("keydown", (e) => { if (e.key === "Enter") $("apply").click(); });
+
+$("plan").onclick = () => busy($("plan"), $("review-error"), async () => {
+  const started = await api("/api/drafts/" + draftId + "/plan", {});
+  watch(started.trip_id);
+});
+
+// --- screen 3: live negotiation ---
+
+function closeStream() { if (source) { source.close(); source = null; } }
+
+function watch(id, replay) {
+  tripId = id;
+  location.hash = "#/trip/" + id;
+  closeStream();
+  show("progress");
+  $("events").replaceChildren();
+  $("spinner").classList.remove("off");
+  $("progress-actions").hidden = true;
+  $("status-text").textContent = "Starting. This takes a few minutes.";
+  let round = null, finished = false;
+  source = new EventSource("/api/trips/" + id + "/stream");
+  source.onmessage = (message) => {
+    const item = JSON.parse(message.data);
+    if (item.type === "log") { $("status-text").textContent = item.text; return; }
+    if (item.type === "event") {
+      if (item.round !== round) {
+        round = item.round;
+        $("events").append(el("div", { class: "round" }, item.round ? "Round " + item.round : "Setting up"));
+      }
+      $("events").append(el("div", { class: "event " + item.agent + (item.minor ? " minor" : "") }, item.text));
+      $("status-text").textContent = item.minor ? $("status-text").textContent : item.text;
+      return;
+    }
+    finished = true;
+    closeStream();
+    $("spinner").classList.add("off");
+    if (item.status === "error") {
+      $("status-text").textContent = "The run stopped.";
+      $("progress-error").textContent = item.error || "Something went wrong.";
+      $("progress-actions").hidden = true;
+    } else if (replay) {
+      $("status-text").textContent = "Finished.";
+      $("progress-actions").hidden = false;
+    } else {
+      $("status-text").textContent = "Done.";
+      loadResult(id);
+    }
+  };
+  source.onerror = () => { if (finished) closeStream(); };
+}
+
+$("see-options").onclick = () => loadResult(tripId);
+$("show-history").onclick = () => watch(tripId, true);
+
+// --- screen 4: compare, choose, export ---
+
+async function openTrip(id) {
+  tripId = id;
+  location.hash = "#/trip/" + id;
+  const r = await api("/api/trips/" + id + "/result");
+  if (r.running) watch(id); else renderResult(r);
+}
+
+async function loadResult(id) {
+  tripId = id;
+  location.hash = "#/trip/" + id;
+  try { renderResult(await api("/api/trips/" + id + "/result")); }
+  catch (e) { $("progress-error").textContent = e.message; }
+}
+
+function section(title, ...content) {
+  return el("details", {}, el("summary", {}, title), content);
+}
+
+function card(option) {
+  const buttons = el("div", { class: "row" },
+    el("button", { class: option.chosen ? "" : "primary", onclick: (e) => busy(e.currentTarget, $("compare-error"), async () => {
+      await api("/api/trips/" + tripId + "/choose", { letter: option.letter });
+      loadResult(tripId);
+    }) }, option.chosen ? "Chosen" : "Choose this option"),
+    el("a", { href: "/api/trips/" + tripId + "/export?option=" + option.letter, download: "" },
+      el("button", { type: "button" }, "Export Markdown")));
+  return el("div", { class: "card option" },
+    el("h3", {}, "Option " + option.letter, option.chosen ? el("span", { class: "badge" }, "Chosen") : null),
+    el("div", { class: "label" }, option.label),
+    el("div", { class: "total" }, option.total),
+    el("div", { class: "headline" }, option.headline),
+    section("Cost", el("table", {}, option.cost.map((c) => el("tr", {}, el("td", {}, c.item), el("td", {}, c.amount))))),
+    section("Flights", el("ul", {}, option.flights.map((f) => el("li", {}, f)))),
+    section("Stay", el("div", {}, option.stay)),
+    section("Day by day", option.days.length
+      ? option.days.map((d) => el("div", {}, el("strong", {}, d.title),
+          el("ul", {}, d.items.length ? d.items.map((i) => el("li", {}, i)) : el("li", {}, "Free day"))))
+      : el("div", {}, "No activities planned.")),
+    option.compromises.length
+      ? el("ul", { class: "compromises" }, option.compromises.map((c) => el("li", {}, c))) : null,
+    buttons);
+}
+
+function renderResult(r) {
+  closeStream();
+  show("compare");
+  $("compare-title").textContent = r.trip.title;
+  const outcome = r.run ? r.run.outcome.replace("_", " ") : "not planned yet";
+  $("compare-lead").textContent = r.options.length
+    ? "Compare the options, choose one and export it. Outcome: " + outcome + ", " + r.run.rounds + " round(s), " + r.run.calls + " model calls."
+    : "No options to show. Outcome: " + outcome + ".";
+  $("message").textContent = r.message || "";
+  $("options").replaceChildren(...r.options.map(card));
+  $("relax-box").hidden = r.relax.length === 0;
+  $("relax").replaceChildren(...r.relax.map((o) => el("button", { onclick: (e) => busy(e.currentTarget, $("compare-error"), async () => {
+    await api("/api/trips/" + tripId + "/relax/" + o.index, {});
+    watch(tripId);
+  }) }, o.description)));
+  const notChecked = [...new Set(r.options.flatMap((o) => o.not_checked))];
+  const notes = [...new Set(r.options.map((o) => o.note).filter(Boolean))];
+  $("notes").replaceChildren(
+    ...notChecked.map((n) => el("div", {}, "Not checked: " + n)), ...notes.map((n) => el("div", {}, n)),
+    el("div", {}, "Check prices, availability, visa and entry rules before booking. Nothing has been booked or paid."));
+  if (r.error) $("compare-error").textContent = r.error;
+}
+
+$("edit-trip").onclick = () => busy($("edit-trip"), $("compare-error"), async () => {
+  handleDraft(await api("/api/trips/" + tripId + "/edit", {}));
+});
+
+// --- start ---
+
+window.addEventListener("hashchange", () => {
+  const id = location.hash.startsWith("#/trip/") ? location.hash.slice(7) : null;
+  if (id && id !== tripId) openTrip(id).catch(() => home());
+});
+if (location.hash.startsWith("#/trip/")) openTrip(location.hash.slice(7)).catch(home); else home();
+</script>
+</body>
+</html>

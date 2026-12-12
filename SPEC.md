@@ -1,6 +1,6 @@
 # Agentic Trip Planner: Implementation Spec
 
-Version 1.1, 2026-12-10. `README.md` summarises this spec for users.
+Version 1.5, 2026-12-12. `README.md` summarises this spec for users. This version describes the code on branch `version-1.1`.
 
 ## 0. How to use this spec
 
@@ -14,19 +14,19 @@ Version 1.1, 2026-12-10. `README.md` summarises this spec for users.
 
 ## 1. Scope
 
-Build the command-line trip planner from the README, Phases 1-4 in full, with mock travel data. Phases 5-6 are outlined only (§16).
+The command-line trip planner from the README. Built: Phases 1-4 with sample data, and Phase 5 part 1, live flights and hotels through SerpApi (§9.1). Phase 6 part 1, a local web interface (§10.2), is built. Phase 5 part 2 and Phase 6 part 2 are outlined only (§16). Status: 123 tests pass and the `live` test is skipped. Tests use `FakeLLM`, a stand-in `claude` program and canned SerpApi responses. One sample-data trip has been planned through the Claude Code backend (§10.1); no run has been made against the Claude API or SerpApi.
 
 A trip is one round trip: one origin, one destination, fixed outbound and return dates, 1-9 travellers, one budget in USD.
 
-The app runs locally: a command-line program started from the project folder in the user's terminal on macOS (`uv run trip-planner ...`). Only the Claude models are remote (Claude API). Storage is a local SQLite file (§8).
+The app runs locally: a command-line program started from the project folder in the user's terminal on macOS (`uv run trip-planner ...`). Only the Claude models (Claude Code or Claude API, §10) and, when live data is on, SerpApi are remote. Storage is a local SQLite file (§8).
 
 ### 1.1 Relationship to the README
 
-The README was brought in line with this spec on 2026-12-10. It covers SQLite storage and its location, Budget and Coordinator as code only, flights only with round trips in USD, Phase 1 contents, the project structure, where the app runs, and the test command. The README summarises; where the two differ, this spec decides. SQLite (stdlib `sqlite3`) holds saved trips, preferences, negotiation history and, from Phase 5, a search cache with expiry. Mock travel data stays as JSON files in `data/mock/`. Phase 1 also includes the Intake agent, the LLM client wrapper, config, and saved trips and preferences.
+The README was brought in line with this spec on 2026-12-10. It covers SQLite storage and its location, Budget and Coordinator as code only, flights only with round trips in USD, Phase 1 contents, the project structure, where the app runs, and the test command. The README summarises; where the two differ, this spec decides. SQLite (stdlib `sqlite3`) holds saved trips, preferences, negotiation history and a cache of live search results with expiry (§8). Sample travel data stays as JSON files in `data/mock/`. The city list for live data is `data/world_places.json` (§9.1). Phase 1 also includes the Intake agent, the LLM client wrapper, config, and saved trips and preferences.
 
 ### 1.2 Non-goals
 
-Booking, payment, or holding inventory. Real prices before Phase 5. Multi-city, one-way or open-jaw trips. Trains, buses, car hire, airport transfers. Currency conversion (everything is USD). Seat selection and fare classes (economy only). Visa, health or entry checks. User accounts, authentication or multiple local users. Parallel model calls (calls are sequential in v1). Agent frameworks and Claude Managed Agents (the README chose plain Python orchestration). Servers, Docker images, Kubernetes or any hosting. A Dockerfile is added only if the app is deployed, and no phase here includes that. FastAPI before Phase 6.
+Booking, payment, or holding inventory. Real prices for activities and daily spending (only flights and hotels are live). Multi-city, one-way or open-jaw trips. Trains, buses, car hire, airport transfers. Currency conversion (everything is USD). Seat selection and fare classes (economy only). Visa, health or entry checks. User accounts, authentication or multiple local users. Parallel model calls (calls are sequential in v1). Agent frameworks and Claude Managed Agents (the README chose plain Python orchestration). Servers, Docker images, Kubernetes or any hosting. A Dockerfile is added only if the app is deployed, and no phase here includes that. Anything but the local web interface (§10.2) from Phase 6.
 
 ## 2. Functional requirements
 
@@ -37,7 +37,7 @@ Booking, payment, or holding inventory. Real prices before Phase 5. Multi-city, 
 | FR-3 | Save, list, show and delete trips in SQLite. | 1 |
 | FR-4 | Set, show and unset preferences in SQLite. Values are validated per key. | 1 |
 | FR-5 | Load and validate mock data. `trip-planner data check` reports every error with file and JSON path. | 1 |
-| FR-6 | Flight, Stay and Activity agents search the mock data with tools and return ranked options that reference data by ID only. Prices always come from data, never from the model. | 2 |
+| FR-6 | Flight, Stay and Activity agents search the loaded travel data (sample, or live for flights and hotels) with tools and return ranked options that reference data by ID only. Prices always come from data, never from the model. | 2 |
 | FR-7 | Code computes every cost and checks every hard constraint (§7). | 3 |
 | FR-8 | The Coordinator runs at most `max_rounds` (default 3) rounds of propose, check, critique and counter (§6). | 3 |
 | FR-9 | Hard constraints are never traded. Soft preferences are traded in the user's ranked order through scoring (§7.4). | 3 |
@@ -48,6 +48,7 @@ Booking, payment, or holding inventory. Real prices before Phase 5. Multi-city, 
 | FR-14 | Export an itinerary as Markdown. | 4 |
 | FR-15 | Enforce per-run limits on model calls and estimated cost (§12). | 1 (wrapper), 3 (per run) |
 | FR-16 | Every agent's model, effort and max tokens are configurable (§11). | 1 |
+| FR-17 | When `SERPAPI_API_KEY` is set (or `data.source = "live"`), search Google Flights and Google Hotels through SerpApi for the trip's dates, convert the results into the sample-data structures, cache them in SQLite, and label prices with their source and time (§9.1). | 5 |
 
 ## 3. Architecture
 
@@ -65,6 +66,7 @@ src/trip_planner/
 ├── scoring.py        # sub-scores, weights, totals, selection, compromise text
 ├── coordinator.py    # negotiation loop (§6)
 ├── render.py         # terminal output and Markdown export
+├── live.py           # SerpApi client, response conversion, search cache (§9.1)
 ├── agents/
 │   ├── base.py       # shared call helper: builds user payload, calls LLMClient, semantic validation
 │   ├── intake.py
@@ -77,13 +79,14 @@ src/trip_planner/
     ├── mock.py       # search functions over MockData
     └── specs.py      # ToolSpec definitions wrapping the search functions
 data/mock/            # places.json, flights.json, stays.json, activities.json, travel_times.json
+data/world_places.json  # 110 cities: airports, coordinates, daily spend; used only with live data
 tests/                # see §14
 pyproject.toml
 ```
 
-Dependencies: `anthropic` (see Q7), `pydantic>=2.6`. Dev: `pytest>=8`. Everything else is stdlib (`argparse`, `sqlite3`, `tomllib`, `json`, `datetime`, `importlib.resources`, `logging`). Console script: `trip-planner = "trip_planner.cli:main"`.
+Dependencies: `anthropic>=2.20`, `pydantic>=2.6`. Dev: `pytest>=8`. Everything else is stdlib (`argparse`, `sqlite3`, `tomllib`, `json`, `datetime`, `importlib.resources`, `logging`, and `urllib.request` for SerpApi). Console script: `trip-planner = "trip_planner.cli:main"`.
 
-Data flow: `cli` → `agents.intake` → `TripBrief` saved by `db` → `coordinator.negotiate(brief, deps)` calls `agents.flight/stay/activity` (through `LLMClient`), `agents.budget`, `constraints`, `scoring`, writes events through `db` → `NegotiationResult` → `render`.
+Data flow: `cli` → `agents.intake` → `TripBrief` saved by `db` → `coordinator.negotiate(brief, deps)` calls `agents.flight/stay/activity` (through `LLMClient`), `agents.budget`, `constraints`, `scoring`, writes events through `db` → `NegotiationResult` → `render`. With live data on, `cli` first calls `live.load_live`, which replaces the flights and stays in `MockData` for that brief (§9.1).
 
 All dependencies are passed in explicitly (`Deps` dataclass: `config, data, db, llm, today, ids`), so tests can swap `FakeLLM`, an in-memory DB, and a fixed date.
 
@@ -175,7 +178,7 @@ Budget and fixed dates are always hard; they are fields, not list entries. Their
 | Model | Fields |
 |---|---|
 | `FlightOption` | `id` (`"{schedule_id}@{YYYY-MM-DD}"`), `schedule_id`, `carrier`, `flight_numbers: list[str]`, `origin`, `destination` (airport codes), `depart_date: date`, `depart_time: HHMM`, `arrive_date: date`, `arrive_time: HHMM`, `duration_min: int`, `stops: int`, `stop_airports: list[str]`, `fare_cents_per_person: Cents` |
-| `StayOption` | `id` (`"{stay_id}@{check_in}/{check_out}"`), `stay_id`, `name`, `city`, `neighbourhood`, `type: StayType`, `rating: float`, `minutes_to_center: int`, `features: list[StayFeature]`, `check_in_from`, `check_in_until`, `check_out_by: HHMM`, `max_guests_per_room: int`, `check_in: date`, `check_out: date`, `nightly_cents: list[Cents]` (one per night), `rooms: int` |
+| `StayOption` | `id` (`"{stay_id}@{check_in}/{check_out}"`), `stay_id`, `name`, `city`, `neighbourhood`, `type: StayType`, `rating: float`, `minutes_to_center: int`, `features: list[StayFeature]`, `unknown_features: list[StayFeature]` (default empty), `check_in_from: HHMM`, `check_in_until: HHMM \| None`, `check_out_by: HHMM`, `max_guests_per_room: int`, `check_in: date`, `check_out: date`, `nightly_cents: list[Cents]` (one per night), `rooms: int` |
 | `Activity` | as in activities.json (§9) |
 
 ### 5.4 Proposals and negotiation messages
@@ -205,9 +208,9 @@ Rule: `severity="hard"` only when `source` is `checker` or `budget` (code). Mode
 | `Violation` | `constraint_id: str` (`H-BUDGET`, `H-DATES`, `H1..`, `S1..S5`), `target_agent`, `target_option_id: str \| None`, `message: str`, `evidence: dict` |
 | `DroppedItem` | `activity_id`, `date`, `reason: str` |
 | `ScoreBreakdown` | `subscores: dict[Criterion, float]`, `weights: dict[Criterion, float]`, `criteria_score`, `preference_score`, `total: float`, `soft_met: list[str]`, `soft_missed: list[str]` (constraint IDs) |
-| `Candidate` | `id: str` (`"{out_id}|{in_id}|{stay_id}|{plan_id}"`), `outbound: FlightOption`, `inbound: FlightOption`, `stay: StayOption`, `plan: ActivityPlan` (after trimming), `dropped: list[DroppedItem]`, `cost: CostBreakdown`, `violations: list[Violation]`, `unverified: list[Unverified]` (`Unverified` = `constraint_id: str`, `target_option_id: str`, `field: str`, `message: str`), `feasible: bool`, `score: ScoreBreakdown \| None` (only for feasible) |
+| `Candidate` | `id: str` (`"{out_id}|{in_id}|{stay_id}|{plan_id}"`), `outbound: FlightOption`, `inbound: FlightOption`, `stay: StayOption`, `plan: ActivityPlan` (after trimming), `dropped: list[DroppedItem]`, `cost: CostBreakdown`, `violations: list[Violation]`, `unverified: list[Unverified]` (`Unverified` = `constraint_id: str` (a hard-constraint ID, `S1`, or `OPENING` for unknown opening hours), `target_option_id: str`, `field: str`, `message: str`), `feasible: bool`, `score: ScoreBreakdown \| None` (only for feasible) |
 | `Compromise` | `text: str`, `criterion: Criterion \| None`, `delta_cents: int \| None`, `delta_minutes: int \| None`, `source: negotiation \| selection \| preference \| trimming` |
-| `Itinerary` | `id: str` (`i` + 8 hex), `letter: A \| B \| C`, `label: str` (`balanced`, `cheapest`, `best <criterion words>`), `candidate: Candidate`, `compromises: list[Compromise]`, `not_checked: list[str]` |
+| `Itinerary` | `id: str` (`i` + 8 hex), `letter: A \| B \| C`, `label: str` (`balanced`, `cheapest`, `best <criterion words>`), `candidate: Candidate`, `compromises: list[Compromise]`, `not_checked: list[str]`, `source_note: str` (empty with sample data; §9.1) |
 | `Collision` | `constraint_ids: list[str]`, `explanation: str`, `relax_options: list[RelaxOption]` |
 | `RelaxOption` | `key: str`, `description: str`, `patch: dict` (field → new value for `TripBrief`, or `{"remove_hard": "H2"}`) |
 | `NegotiationResult` | `run_id`, `outcome: Outcome`, `rounds: int`, `itineraries: list[Itinerary]`, `collisions: list[Collision]`, `message: str`, `usage: UsageTotals` |
@@ -252,7 +255,7 @@ Considered only when `feasible_count < min_options`. Take the 3 infeasible candi
 | `must_include_activity`, `accessibility` (activity part) | activity | "{plan} breaks {label}." |
 | S2-S5 | the agent owning the option | rule message |
 
-**Budget (agents/budget.py):** if no candidate meets `H-BUDGET`, let `overage = min(total_cents over all candidates) − budget_cents`. For each specialist compute `savings[agent]` = (cost component of the cheapest candidate attributable to that agent's proposed option) − (cost of the cheapest option available in the mock data for the same dates and the brief's hard constraints, found by calling `tools/mock.py` directly). Sort agents by savings descending; emit one hard objection per agent, in order, until cumulative savings ≥ overage or agents run out. Evidence: `{"overage_cents", "potential_savings_cents", "cheapest_available_id"}`. If total savings < overage, the Budget agent also sets a flag that feeds §6.6.
+**Budget (agents/budget.py):** if no candidate meets `H-BUDGET`, let `overage = min(total_cents over all candidates) − budget_cents`. For each specialist compute `savings[agent]` = (cost component of the cheapest candidate attributable to that agent's proposed option) − (cost of the cheapest option available in the loaded travel data (sample, or live flights and hotels) for the same dates and the brief's hard constraints, found by calling `tools/mock.py` directly). Sort agents by savings descending; emit one hard objection per agent, in order, until cumulative savings ≥ overage or agents run out. Evidence: `{"overage_cents", "potential_savings_cents", "cheapest_available_id"}`. If total savings < overage, the Budget agent also sets a flag that feeds §6.6.
 
 ### 6.5 Hard vs soft
 
@@ -281,6 +284,7 @@ Stops on the first of: settled; stalemate; `max_rounds` reached; cost or call li
 
 - `travellers = adults + children`; `rooms = ceil(travellers / max_guests_per_room)`.
 - `flights = (outbound.fare + inbound.fare) × travellers`.
+- Live hotels: `max_guests_per_room = 2`, and every night costs the same rate (§9.1).
 - `stay = sum(nightly_cents) × rooms`; nights run from `outbound.arrive_date` to `return_date`.
 - `activities = sum(price_cents_per_person of kept items) × travellers`.
 - `daily_spend = destination.daily_spend_cents_per_person × travellers × nights` if `include_daily_spend`, else 0.
@@ -288,7 +292,7 @@ Stops on the first of: settled; stalemate; `max_rounds` reached; cost or call li
 
 ### 7.2 Hard checks (`constraints.check_candidate`)
 
-Every rule returns `pass`, `fail` or `unknown`. `unknown` means the option lacks a fact the rule needs. It can only happen with live data (Phase 5), because mock data supplies every field, but implement the three-way result from Phase 3. To allow this, the §5.3 models declare `check_in_until`, `opening_hours` and `step_free` as nullable, and `StayOption` has `unknown_features: list[StayFeature]` (default empty); the mock loader still requires every field and rejects null. `unknown` never counts as `pass`:
+Every rule returns `pass`, `fail` or `unknown`. `unknown` means the option lacks a fact the rule needs. It happens only with live data: live hotels have `check_in_until = None` and list every feature they do not advertise in `unknown_features` (§9.1). Sample data supplies every field. To allow this, the §5.3 models declare `check_in_until`, `opening_hours` and `step_free` as nullable, and `StayOption` has `unknown_features: list[StayFeature]` (default empty); the mock loader still requires every field and rejects null. `unknown` never counts as `pass`:
 - `accessibility` unknown is treated as `fail`: a `Violation` with the message "Step-free access not confirmed for {option}" (Q13).
 - Any other hard rule unknown (including S1) adds an `Unverified` entry. The candidate stays feasible, and every itinerary that contains it lists the entry under "Not checked", e.g. "Not checked: check-in closing time at {stay}; you arrive at 23:40." (Q14)
 - A soft rule that is unknown counts as not met (§7.4) and is listed under "Not checked".
@@ -301,7 +305,7 @@ Every rule returns `pass`, `fail` or `unknown`. `unknown` means the option lacks
 | `latest_arrival` | `arrive_time ≤ time` on the given leg(s) (compare times only; an arrival on the next day counts by its time) |
 | `max_stops` | `stops ≤ number` on the given leg(s) |
 | `stay_feature` | tag in stay features |
-| `stay_type` | stay type equals tag |
+| `stay_type` | stay type equals tag (live hotels: the type is guessed from the name and is never `boutique_hotel`, §9.1) |
 | `max_minutes_to_center` | `minutes_to_center ≤ number` |
 | `min_stay_rating` | `rating ≥ number` |
 | `accessibility` (`step_free`) | stay has `step_free`; every kept activity has `step_free: true` |
@@ -424,7 +428,7 @@ CREATE INDEX idx_runs_trip ON negotiation_runs(trip_id);
 CREATE INDEX idx_events_run ON negotiation_events(run_id, seq);
 CREATE INDEX idx_itin_trip ON itineraries(trip_id);
 
--- Migration 3 (Phase 5)
+-- Migration 3 (Phase 5 part 1; written by live.SerpApi)
 CREATE TABLE search_cache (
   provider       TEXT NOT NULL,
   query_hash     TEXT NOT NULL,   -- sha256 of canonical JSON of the query
@@ -436,6 +440,8 @@ CREATE TABLE search_cache (
 );
 CREATE INDEX idx_cache_expiry ON search_cache(expires_at);
 ```
+
+Search cache: `provider` is the SerpApi engine (`google_flights`, `google_hotels`). `query_hash` is the sha256 of the request parameters as JSON with sorted keys; the API key is not one of them. TTLs are constants in `live.py`: 15 min for flights, 60 min for hotels. Expired rows are deleted at the start of each search. Error responses are not cached, except SerpApi's "hasn't returned any results", which is stored as an empty result.
 
 The `llm_call` event payload: `{agent, call, model_requested, model_served, request_ids, input_tokens, output_tokens, stop_reason, attempt}`. It never contains prompts or API keys.
 
@@ -454,7 +460,7 @@ Preference keys (`prefs set` validates the value with the listed type; values ar
 
 Repositories: `PrefsRepo(get_all, set, unset)`, `TripRepo(create, get, list, update_brief, set_status, choose, delete)`, `RunRepo(start, add_event, finish, get, list_for_trip, events)`, `ItineraryRepo(save_many, list_for_run, get)`.
 
-## 9. Mock data (`data/mock/`)
+## 9. Travel data: sample (`data/mock/`) and live (§9.1)
 
 All files UTF-8 JSON. `data.py` loads them into Pydantic models and checks cross-references (city codes, neighbourhoods, airports, tags).
 
@@ -516,6 +522,41 @@ Search tools (`tools/mock.py`, exposed through `tools/specs.py` as strict tools 
 
 Invalid input or unknown IDs raise `ToolInputError(message)`; the tool loop returns it as an error tool result (§12).
 
+### 9.1 Live flights and hotels (`live.py`)
+
+- **Source:** config `data.source`. `auto` (default) uses live data when env `SERPAPI_API_KEY` is set, and sample data otherwise. `live` requires the key (`ConfigError`, exit 1, if it is missing). `mock` always uses sample data. Decided once at startup. There is no `Provider` protocol: `live.py` converts results into the sample-data structures, so tools, checks and negotiation are unchanged.
+- **Cities:** in live mode `data/world_places.json` (looked up in the parent folder of `data.mock_dir`) is merged into `places`. It holds 110 cities with airports, `latitude`, `longitude`, `daily_spend_cents_per_person` and empty `neighbourhoods`. Sample cities keep their neighbourhoods and gain coordinates. Intake's `lookup_place` knows these cities only in live mode, and also matches a longer query that contains a city name ("New Delhi" finds Delhi). When Intake asks about an origin or destination, the question lists the cities the planner knows (as answer choices when there are 12 or fewer).
+- **When:** before each negotiation run (`negotiate`, `plan`, `revise`, relax) and before `debug propose`. `live.load_live(sample, brief, SerpApi(key, conn))` replaces `flights` and `stays` for that brief. Activities, travel times and daily spend stay sample data.
+- **Requests:** HTTPS GET `https://serpapi.com/search.json` with stdlib `urllib` and a 60 s timeout. 3 per run before caching:
+
+  | Search | Parameters |
+  |---|---|
+  | Outbound, return flights | `engine=google_flights`, `type=2` (one way), `departure_id`/`arrival_id` = the city's airports joined by commas, `outbound_date`, `adults=1` (fare per person), `currency=USD`, `hl=en` |
+  | Hotels | `engine=google_hotels`, `q="hotels in {city}"`, `check_in_date` = depart date + 1 day if the trip is longer than 1 night, else depart date; `check_out_date` = return date; `adults = min(2, travellers)`; `currency=USD`; `hl=en` |
+
+- **Flights (`parse_flights`):** each result in `best_flights` and `other_flights` becomes a `FlightSchedule` valid only on the searched date:
+  - ID: `LV-` + the flight numbers without spaces, joined by `-`.
+  - Fields: carrier of the first leg; times from the first departure and last arrival; `arrive_day_offset` from the dates; `duration_min = total_duration`; `stops` = legs − 1; `stop_airports` from layovers.
+  - Price: `base_fare_cents = price × 100`, with no weekend multiplier. A round trip is priced as two one-way fares.
+  - Skipped: results missing a field, and results departing on another date. For duplicates the lowest fare is kept.
+- **Hotels (`parse_hotels`):** a property is kept only if it has a nightly price (`rate_per_night.extracted_lowest`, else `extracted_before_taxes_fees`), GPS coordinates, a rating and a name.
+  - ID: `LH-` + the first 10 hex digits of sha1(`property_token`, or the name).
+  - `neighbourhood` = the city name.
+  - `type` is guessed: vacation rental or "apartment" → apartment; "hostel" → hostel; "guest house", "guesthouse" or "pensão" → guesthouse; otherwise hotel.
+  - `rating` is capped at 5.
+  - `minutes_to_center = max(1, round(km × 4))`, from the straight-line distance to the city coordinates (an estimate).
+  - `features` come from the amenity text: wifi; breakfast unless marked "($)"; air conditioning; kitchen; elevator; 24-hour front desk or reception. Every other feature goes in `unknown_features`.
+  - `check_in_from` and `check_out_by` come from the listing, defaulting to 15:00 and 11:00. `check_in_until = None`.
+  - `max_guests_per_room = 2`; the same price every night; available from the depart date to the return date.
+- **Effect on checks (§7.2):**
+  - S1 is `Unverified` for every live hotel that doesn't advertise 24-hour reception.
+  - An `accessibility` requirement fails for every live hotel, because step-free access is never parsed.
+  - A `stay_feature` requirement on an unadvertised feature is `Unverified`.
+- **Labelling:** `MockData.source_note`, copied to every `Itinerary.source_note`, reads: "Flight and hotel prices are from Google Flights and Google Hotels via SerpApi, read around {local time}. Activities and daily spending are sample estimates."
+  - It is printed once after the options (§13.1) and replaces "Prices are mock data, not real." in the export (§13.2).
+  - Negotiating commands print "Searching live flights and hotels..." in live mode. In sample mode they print "Using sample travel data. Set SERPAPI_API_KEY for live flights and hotels." (both silent with `negotiate --json`).
+- **Errors:** HTTP errors, network errors and SerpApi `error` fields raise `LiveDataError` (exit 3, before any run starts). Messages never contain the API key.
+
 ## 10. Claude API usage (`llm.py`)
 
 ```python
@@ -576,9 +617,43 @@ Usage per response: `input = input_tokens + (cache_creation_input_tokens or 0) +
 
 `FakeLLM` (in `llm.py`, used by tests and never by the CLI unless injected): built from a script `dict[(agent, call), list[ScriptItem]]`, consumed in order. A `ScriptItem` is one of: a Pydantic output instance; a callable `(user_payload: dict) -> output`; `FakeToolCalls(calls=[(tool_name, input_dict), ...], then=<item>)`, which runs the real tool handlers (validating input) before yielding `then`; or an exception instance to raise. It still runs `validate` and applies the one-repair rule (a script can supply an invalid output followed by a valid one). It records every call `(agent, call, user_payload)` and charges a fixed configurable usage per call so limit tests work. A missing script entry raises `AssertionError`.
 
+### 10.1 Claude Code backend (`claude_code.py`)
+
+`api.backend = "auto"` uses this backend when a `claude` program is found (`CLAUDE_BIN`, then PATH, then the VS Code extension), otherwise `AnthropicLLM`. It implements the same `LLMClient` protocol.
+
+- Each agent call runs `claude -p --output-format json --system-prompt ... --json-schema ... --model ... --effort ... --tools "" --safe-mode --strict-mcp-config --no-session-persistence --disable-slash-commands`, with the payload on stdin, in an empty temporary folder. Do not use `--bare`: it ignores the plan sign-in.
+- API keys, `ANTHROPIC_BASE_URL`, the SerpApi key and the Bedrock and Vertex switches are removed from the child's environment. Before the first call, `claude auth status` must show a signed-in first-party subscription.
+- No tools. Each `ToolSpec` has an optional `prefetch(payload)`; its results are added to the payload as `search_results`. Nothing is prefetched for a critique, which already has the candidates.
+- Model: the agent's `model`, else `models.default` if set in config, else `claude-sonnet-5-5`.
+- An invalid answer gets one repair call, then `AgentOutputError`. A failed call raises `LLMUnavailableError`, or `LLMAuthError` for sign-in problems. There are no automatic retries or refusal fallbacks.
+- Token counts are recorded; estimated cost is 0, so only the call limit applies.
+
+### 10.2 Local web interface (`web.py`, `static/index.html`)
+
+`trip-planner serve [--port N]` starts uvicorn on `127.0.0.1` (not configurable). A page of plain HTML and JavaScript, built with DOM calls only (no `innerHTML`), talks to a JSON API. Each request opens its own `cli.App`, so it uses the same config, data, database and model backend as the command line. One model client is shared so the sign-in is checked once.
+
+Guards: the `Host` header must be `127.0.0.1`, `localhost` or `::1`; a request with an `Origin` header from any other host is refused (403); no CORS headers are sent. This is what keeps the Claude Code backend within personal use.
+
+| Endpoint | Purpose |
+|---|---|
+| `GET /` | the page |
+| `GET /api/info` | whether live data is on, and the cities the planner knows |
+| `GET /api/trips`, `DELETE /api/trips/{id}` | saved trips |
+| `POST /api/drafts {request}` | Intake `parse`; returns `questions` or a `ready` brief |
+| `POST /api/drafts/{id}/answers {answers}` | answer the open questions; same reply |
+| `POST /api/drafts/{id}/change {change, confirm}` | Intake `revise`; shows the diff; asks for `confirm` before dropping an accessibility requirement |
+| `POST /api/drafts/{id}/plan` | save the trip (or update it) and start a job |
+| `POST /api/trips/{id}/edit` | open a saved trip as a draft |
+| `POST /api/trips/{id}/relax/{n}` | apply relax option n and start a job |
+| `GET /api/trips/{id}/stream` | server-sent events: `log`, `event` (text, round, agent, `minor`), then one `done` (`done` or `error`). Replays a finished run; honours `Last-Event-ID`. |
+| `GET /api/trips/{id}/result` | options with cost, flights, stay, days, compromises, not-checked notes, relax options, run summary |
+| `POST /api/trips/{id}/choose {letter}`, `GET /api/trips/{id}/export?option=A` | choose; download Markdown (§13.2) |
+
+A job runs `App.run_negotiation` on a background thread with its own database connection. Only one job runs at a time (409 otherwise). Errors map to HTTP codes: user, data and config errors 400, unknown trip or draft 404, busy 409, refusal or invalid model output 422, model or SerpApi failure 502; the body is `{"error": text}`. Event text is built from the saved events with IDs and cents replaced (`plain.py`). Screens: describe, questions and brief review, live progress, compare and choose.
+
 ## 11. Configuration (`config.py`)
 
-TOML, loaded with `tomllib`. Search order: `--config PATH`, env `TRIP_PLANNER_CONFIG`, `./trip-planner.toml`, `~/.trip-planner/config.toml`; otherwise defaults. Env `TRIP_PLANNER_DB` overrides `storage.db_path`. Unknown keys are an error.
+TOML, loaded with `tomllib`. Search order: `--config PATH`, env `TRIP_PLANNER_CONFIG`, `./trip-planner.toml`, `~/.trip-planner/config.toml`; otherwise defaults. Env `TRIP_PLANNER_DB` overrides `storage.db_path`. Env `SERPAPI_API_KEY` holds the SerpApi key; it is never stored in config or the database. Unknown keys are an error.
 
 ```toml
 [models]
@@ -598,6 +673,7 @@ effort = "medium"
 max_tokens = 32000
 
 [api]
+backend = "auto"              # "auto" | "api" | "claude_code" (§10.1)
 max_retries = 2
 timeout_s = 600
 fallbacks = "default"         # "default" | "off"
@@ -630,6 +706,7 @@ db_path = "~/.trip-planner/trips.db"
 
 [data]
 mock_dir = "data/mock"        # relative paths resolve against the current directory
+source = "auto"               # auto | mock | live (§9.1)
 ```
 
 ## 12. Error handling
@@ -645,18 +722,20 @@ mock_dir = "data/mock"        # relative paths resolve against the current direc
 | Tool input error or unknown ID | Error tool result to the model (`is_error: true`); not a failure. |
 | `max_tokens` twice | `AgentOutputError`. |
 | Cost or call limit (`RunBudget.check` before each request) | `CostLimitReached`. The Coordinator stops: outcome `cost_limit`; present feasible itineraries from the last complete pool if any, with the message "Stopped early: cost limit of ${X} reached"; else exit 5. |
+| SerpApi error (HTTP, network, or an `error` field other than "no results") | `LiveDataError` without the API key in the message; exit 3. |
+| `data.source = "live"` without `SERPAPI_API_KEY` | `ConfigError`; exit 1. |
 | Mock data invalid | `DataError` listing file and JSON path for each problem; exit 1. |
 | Config invalid | `ConfigError` with key path; exit 1. |
 | SQLite error | Message with the operation; exit 1. A failed migration rolls back. |
 | Ctrl-C | Finish an open run as `error` with `error = "interrupted"`; exit 130. |
 
-Exit codes: 0 ok; 1 user, data or config error; 2 usage (argparse); 3 API error; 4 no feasible plan (non-interactive); 5 cost limit with nothing to present; 130 interrupted.
+Exit codes: 0 ok; 1 user, data or config error; 2 usage (argparse); 3 Claude API or SerpApi error; 4 no feasible plan (non-interactive); 5 cost limit with nothing to present; 130 interrupted.
 
 Logging: `logging` to stderr; WARNING by default, `-v` INFO (one line per phase and per model call with tokens), `-vv` DEBUG. Never log API keys, and do not log prompts above DEBUG.
 
 ## 13. CLI (`cli.py`, argparse)
 
-Global options: `--config PATH`, `--db PATH`, `--data-dir PATH`, `-v/-vv`.
+When live data is on, the negotiating commands and `debug propose` load live flights and hotels first (§9.1). Global options: `--config PATH`, `--db PATH`, `--data-dir PATH`, `-v/-vv`.
 
 | Command | Phase | Behaviour |
 |---|---|---|
@@ -672,7 +751,9 @@ Global options: `--config PATH`, `--db PATH`, `--data-dir PATH`, `-v/-vv`.
 | `choose ID LETTER\|ITIN_ID` | 4 | Letter refers to the latest run. Sets `chosen_itinerary_id`, status `approved`. |
 | `export ID [--itinerary LETTER\|ITIN_ID] [-o FILE]` | 4 | Markdown (§13.2) of the chosen itinerary, else option A of the latest run; stdout if no `-o`. |
 
-`plan` and `brief` print once per session: "Planning calls the Claude API, which is billed per token." (README).
+| `serve [--port N]` | 6 | Local web interface (§10.2) on 127.0.0.1, default port 8000. Ctrl-C stops it. |
+
+`plan` and `brief` print once per session: "Planning calls the Claude API, which is billed per token." With the Claude Code backend: "Planning runs through your Claude Code sign-in and counts against your plan's usage limits."
 
 ### 13.1 Options output (matches the README example)
 
@@ -682,7 +763,7 @@ Option B (cheapest)   $2,410   one stop, guesthouse in Graça
 Trade-off in B: 4 extra hours of travel to save $460.
 ```
 
-Flight phrase: if outbound stops = 0, "{bucket} departure" with bucket by outbound depart time: night 00:00-04:59, morning 05:00-11:59, afternoon 12:00-16:59, evening 17:00-23:59; else "one stop" / "two stops". Stay phrase: "{type words} in {neighbourhood}" (boutique_hotel → "boutique hotel"). Then each itinerary's compromise lines, then `not_checked` lines prefixed "Not checked: ".
+Flight phrase: if outbound stops = 0, "{bucket} departure" with bucket by outbound depart time: night 00:00-04:59, morning 05:00-11:59, afternoon 12:00-16:59, evening 17:00-23:59; else "one stop" / "two stops". Stay phrase: "{type words} in {neighbourhood}" (boutique_hotel → "boutique hotel"). Then each itinerary's compromise lines, then `not_checked` lines prefixed "Not checked: ", then the live-data `source_note` once, if any.
 
 ### 13.2 Markdown export
 
@@ -706,7 +787,7 @@ Flight phrase: if outbound stops = 0, "{bucket} departure" with bucket by outbou
 ### Not checked
 - ...
 
-Prices are mock data, not real. Check prices, availability, visa, health and entry requirements before booking. Nothing has been booked or paid.
+{source_note, or "Prices are mock data, not real."} Check prices, availability, visa, health and entry requirements before booking. Nothing has been booked or paid.
 ```
 
 ## 14. Testing
@@ -714,7 +795,8 @@ Prices are mock data, not real. Check prices, availability, visa, health and ent
 - `pytest` with no network and no credentials. `tests/conftest.py` sets fixtures: `data` (the real `data/mock`), `db` (fresh file in `tmp_path`), `fake_llm`, `today = date(2027, 1, 15)`, and briefs from `tests/fixtures/*.json`.
 - A test marked `@pytest.mark.live` runs only when `TRIP_PLANNER_LIVE_TESTS=1`; it is the only kind allowed to construct `AnthropicLLM` with a real client. Register the marker in `pyproject.toml`.
 - `AnthropicLLM` is tested with a stub client object exposing `beta.messages.stream(**kwargs)` as a context manager whose `get_final_message()` returns scripted `SimpleNamespace` messages. Tests assert on the kwargs sent (no `tool_choice` `any`/`tool`, `thinking` adaptive, effort present, `strict` on tools, no sampling params).
-- Test files: `test_models.py`, `test_data.py`, `test_config.py`, `test_db.py`, `test_llm.py`, `test_schema.py`, `test_tools_mock.py`, `test_agents.py`, `test_constraints.py`, `test_scoring.py`, `test_budget.py`, `test_coordinator.py`, `test_render.py`, `test_cli.py`, `test_live.py`.
+- `conftest.py` removes `SERPAPI_API_KEY` for every test. Live-data tests inject a fake `fetch` into `SerpApi` and use canned responses, so they need no network.
+- Test files: `test_live_data.py`, `test_models.py`, `test_data.py`, `test_config.py`, `test_db.py`, `test_llm.py`, `test_schema.py`, `test_tools_mock.py`, `test_agents.py`, `test_constraints.py`, `test_scoring.py`, `test_budget.py`, `test_coordinator.py`, `test_render.py`, `test_cli.py`, `test_live.py`.
 
 ## 15. Implementation tasks
 
@@ -805,29 +887,40 @@ Each task lists acceptance criteria (AC). "Test" means an automated pytest test 
 **T4.4 Live smoke test.** `tests/test_live.py` (`live` marker): one `plan --no-input` run on the Lisbon example from the README with `claude-opus-5-5`.
 - AC: skipped by default; when enabled, completes with outcome `settled`, `max_rounds` or `stalemate`, at least 2 itineraries, every itinerary passes `check_candidate`, and estimated cost under `max_cost_usd_per_run`.
 
+### Phase 5, part 1: live flights and hotels (built)
+
+**T5.1 SerpApi flights and hotels.** `live.py`, `data/world_places.json`, migration 3, `data.source`, CLI wiring, `Itinerary.source_note` (§9.1).
+- AC (`test_live_data.py`, canned responses, no network):
+  - Results convert with the fields in §9.1: fare per person, next-day arrival, unknown check-in closing time, `step_free` unknown.
+  - Loading the same brief twice makes 3 searches in total.
+  - "No results" returns an empty result; other errors raise `LiveDataError`.
+  - `plan --no-input` for Paris with the key set prints "Searching live flights", the source note and a "Not checked: check-in closing time" line, and never prints the key. The export carries the source note.
+  - `user_version` is 3.
+- Not yet verified: any request to the real SerpApi service.
+
 ## 16. Later phases (outline)
 
-**Phase 5: live travel data and calendar export.**
-- Add a `Provider` protocol per domain with the same inputs and outputs as the mock tools; `tools/specs.py` picks mock or live from config `[data] source = "mock" | "live"`. Mock stays the default and the only source used in tests.
-- Migration 3 (`search_cache`). Cache key: sha256 of canonical JSON (sorted keys) of provider and query. TTLs in config: flights 15 min, stays 60 min, activities 24 h. Expired rows are ignored and purged on startup.
-- Show `fetched_at` with every live price; re-check prices of the chosen itinerary before export.
-- `export --ics` writes an RFC 5545 calendar (stdlib text generation) with flights, stay check-in/out and activities.
-- Provider API keys from env only.
-- Candidate providers, not commitments. They come from a web search on 2026-12-10, partly from third-party sources; confirm the terms before building.
+**Phase 5, part 2 (not built): live activities and calendar export.**
+- Flights and hotels are built (§9.1). Remaining:
+  - live activities and opening hours;
+  - re-check the chosen itinerary's prices before export;
+  - `export --ics` (RFC 5545, stdlib text) with flights, stay check-in/out and activities;
+  - cache TTLs in config (now constants in `live.py`).
+- Facts a provider does not supply are recorded as unknown (§7.2). Trimming (§7.3) already keeps an activity whose opening hours are unknown and lists it under "Not checked".
+- Providers (from a web search on 2026-12-10, partly third-party sources):
 
-  | Domain | Candidate | Known terms |
+  | Domain | Provider | Status |
   |---|---|---|
-  | Flights | Duffel | Free test mode with a fictional airline; live is pay-as-you-go; free searches reportedly tied to completed orders, about $0.005 per search beyond that |
-  | Stays | LiteAPI (Nuitée Connect) | Free sandbox; card needed for production; sandbox rates not bookable; possible search-to-book limit |
-  | Activities | Viator affiliate Basic API | Access process unclear |
-  | Places, opening hours | Google Places | Free caps per SKU; check storage and caching terms against `search_cache` |
+  | Flights, hotels | SerpApi (Google Flights, Google Hotels) | In use, search only. Terms not reviewed (Q12). |
+  | Flights | Duffel | Not used: free test mode is a fictional airline; free searches reportedly tied to completed orders. |
+  | Stays | LiteAPI (Nuitée Connect) | Not used: sandbox rates not bookable; possible search-to-book limit. |
+  | Activities | Viator affiliate Basic API | Candidate for part 2; access process unclear. |
+  | Places, opening hours | Google Places | Candidate for part 2; free caps per SKU; check storage terms against `search_cache`. |
 
   Amadeus self-service APIs closed on 17 July 2026. Weather is not a feature; do not add it.
-- Facts a provider may not supply are recorded as unknown (§7.2). Trimming (§7.3) keeps an item whose opening hours are unknown and adds a "Not checked" line instead of dropping it.
-- Before building against a provider, confirm that its terms allow a search-only app that never books (Q12).
 
 **Phase 6: web UI and several travellers' preferences.**
-- Web UI with FastAPI: a thin layer over the core modules that uses the Pydantic models in `models.py` as request and response models, with no planning logic in the web layer. A negotiation runs as a background job and streams progress (the events written to `negotiation_events`) to the browser. Do not add FastAPI as a dependency before Phase 6.
+- Web UI with FastAPI: built as the local interface in §10.2 (part 1). A thin layer with no planning logic that runs a negotiation as a background job and streams the events written to `negotiation_events` to the browser. A hosted version for other people is not planned; it would need the API backend, accounts and its own spec.
 - Group trips: each traveller has their own priorities and soft list; hard constraints are the union; criterion weights are the mean of the travellers' rank weights; report each traveller's preference score next to each option so fairness is visible.
 
 ## 17. Implementation notes
@@ -845,11 +938,15 @@ Each task lists acceptance criteria (AC). "Test" means an automated pytest test 
 - A refused counter with no other change ends the run as `stalemate`; the run is not marked `error`.
 - T3.5 scenario 3: the duplicate objection is dropped in round 2's critique.
 - Unparseable streamed tool input raises `AgentOutputError`.
-- No live API run yet (T4.4): it costs money and needs credentials.
+- No Claude API run yet (T4.4): it costs money and needs credentials.
+- The Claude Code backend (§10.1) was added so the app can be run on a Claude plan without an API key.
+- `plain.py` rewrites option IDs and cents in the agents' free text to names and dollars when a change is recorded; the agent prompts also ask for plain wording. `_negotiation_compromises` lists each (agent, old, new) change once.
+- Web interface (§10.2): `fastapi` and `uvicorn` are dependencies, `httpx` a dev one. Drafts (intake sessions) and jobs live in memory and are lost on restart; trips, runs, events and itineraries are in SQLite. The relax options and the run message are kept only in memory, so after a restart a trip with no options shows its outcome without relax buttons.
+- Phase 5, part 1: SerpApi was chosen over the §16 candidates because those expect bookings. Described in §9.1. Not yet run against the real SerpApi service.
 
 ## 18. Open questions and assumptions
 
-Assumptions made in this spec; the user should confirm or change them before implementation.
+Assumptions and open questions; the user should confirm or change them.
 
 1. **Budget and Coordinator are code-only** (no model calls). This follows the README rule that code checks prices and hard constraints, and keeps runs cheaper and testable. The trade-off: no model-written cost-saving ideas.
 2. **Budget includes daily spending** (food and local transport estimate per person per night from mock data). Set `costs.include_daily_spend = false` if the budget should cover only flights, stay and activities.
@@ -857,12 +954,15 @@ Assumptions made in this spec; the user should confirm or change them before imp
 4. **Server-side refusal fallbacks are on by default** (`fallbacks: "default"`, beta header `server-side-fallback-2026-07-01`). A declined request is re-run on another Claude model chosen by Anthropic. Turn off with `api.fallbacks = "off"`. Not yet verified: that the fallback model accepts the same `output_config.format` request unchanged.
 5. **Scoring formula** (rank weights, 0.7/0.3 split, comfort windows, pace targets) is a starting point to tune on sample trips.
 6. **Wishes the mock data cannot check** (such as the README's "aisle seat") go to "Not checked" rather than being dropped.
-7. **SDK version:** the spec assumes a current `anthropic` Python SDK that supports `client.beta.messages.stream` with `fallbacks`, `output_config` and `eager_input_streaming`. The implementer should install the latest release, pin `>=` that version, and record it in §17.
+7. **SDK version:** built against `anthropic` 2.20.0 (pinned `>=2.20`). Not yet exercised against the real API.
 8. **Allowed runtime models** are limited to Opus 5.5, Sonnet 5.5 and Haiku 5.5, because the request shape in §10 is written for them. Other models would need their own thinking and tool-choice rules.
 9. **Token prices** in `[pricing]` come from the Claude API reference cached on 2026-11-03 and are used only for estimates. Check current rates on Anthropic's pricing page.
 10. **Database location** `~/.trip-planner/trips.db`, single user, no encryption.
-11. **Mock dates** are April-June 2027, chosen to cover the README's "Lisbon in May" example. Requests for other dates will find no options and end in `no_feasible`.
-12. **Phase 5 providers** (§16) are candidates only. Open question: whether each provider's terms allow a search-only app that never books, given that some tie free searches to completed orders.
-13. **Unknown accessibility facts count as failing** (§7.2). This is the safest choice, but with live hotel data it may exclude many stays. The alternative is to present them flagged "not confirmed".
+11. **Mock dates** are April-June 2027, chosen to cover the README's "Lisbon in May" example. In sample mode, requests for other dates find no options and end in `no_feasible`; live mode searches any date.
+12. **SerpApi terms and plan limits** have not been reviewed. Is a search-only app that caches results for up to 60 minutes allowed on the user's plan? Each run uses 3 searches.
+13. **Unknown accessibility facts count as failing** (§7.2). This is the safest choice. With live data it excludes every hotel, because step-free access is never parsed. The alternative is to present them flagged "not confirmed".
 14. **Other unknown hard facts** (for example check-in closing time) leave the candidate feasible but flagged under "Not checked". The alternative is to exclude such candidates.
 15. **Deployment:** no phase includes deploying the app; a Dockerfile is added only if the user decides to deploy it.
+16. **Live estimates in hard checks:** `max_minutes_to_center` is judged on an estimate (straight-line km × 4), `min_stay_rating` on Google's rating, and `stay_type` on a type guessed from the name (a `boutique_hotel` requirement fails every live hotel). Should guesses count as unknown instead?
+17. **Hotel search dates:** the search assumes arrival the day after departure for trips longer than one night; the nightly rate found is applied to the actual nights.
+18. **The Claude Code backend is for personal use.** Anthropic's Claude Code terms do not let developers route other users' requests through plan credentials. Anything shared or hosted must use the API backend.

@@ -62,6 +62,8 @@ class ToolSpec:
     description: str
     input_model: type[BaseModel]
     handler: Callable[[BaseModel], Any]
+    # Results to hand over up front, for a client that cannot call tools. Takes the request payload.
+    prefetch: Callable[[dict], Any] | None = None
 
 
 @dataclass

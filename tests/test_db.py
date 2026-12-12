@@ -12,7 +12,7 @@ def test_migrations_and_upgrade_keep_data(tmp_path):
     trip_id = db.TripRepo(conn).create("T", load_brief())
     db.migrate(conn)
     db.migrate(conn)
-    assert conn.execute("PRAGMA user_version").fetchone()[0] == 2
+    assert conn.execute("PRAGMA user_version").fetchone()[0] == 3
     assert db.TripRepo(conn).get(trip_id).title == "T"
 
 

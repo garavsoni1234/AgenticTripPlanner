@@ -10,6 +10,7 @@ from .models import (
     StayOption,
     TripBrief,
 )
+from .plain import plain
 from .scoring import money
 
 TYPE_WORDS = {"boutique_hotel": "boutique hotel"}
@@ -58,6 +59,7 @@ def options_block(itineraries: list[Itinerary]) -> str:
             lines.append(prefix + c.text)
     not_checked = dict.fromkeys(n for it in itineraries for n in it.not_checked)
     lines += [f"Not checked: {n}" for n in not_checked]
+    lines += list(dict.fromkeys(it.source_note for it in itineraries if it.source_note))
     return "\n".join(lines)
 
 
@@ -122,50 +124,70 @@ def duration(minutes: int) -> str:
     return f"{minutes // 60}h {minutes % 60:02d}m"
 
 
-def day_lines(it: Itinerary, data: MockData) -> list[str]:
-    lines = []
+def day_items(it: Itinerary, data: MockData) -> list[tuple[str, list[str]]]:
+    days = []
     for day in it.candidate.plan.days:
-        lines.append(f"#### {day.date:%A} {day.date}")
+        items = []
         for item in day.items:
             a = data.activities[item.activity_id]
             start = int(item.start[:2]) * 60 + int(item.start[3:])
             end = start + a.duration_min
-            lines.append(
-                f"- {item.start}-{end // 60 % 24:02d}:{end % 60:02d} {a.name} ({a.neighbourhood}) "
+            items.append(
+                f"{item.start}-{end // 60 % 24:02d}:{end % 60:02d} {a.name} ({a.neighbourhood}) "
                 f"{money(a.price_cents_per_person)}")
+        days.append((f"{day.date:%A} {day.date}", items))
+    return days
+
+
+def day_lines(it: Itinerary, data: MockData) -> list[str]:
+    lines = []
+    for heading, items in day_items(it, data):
+        lines.append(f"#### {heading}")
+        lines += [f"- {text}" for text in items]
     return lines
+
+
+def cost_rows(cost) -> list[tuple[str, str]]:
+    remaining = money(cost.remaining_cents)
+    if cost.remaining_cents < 0:
+        remaining = f"-{remaining}"
+    return [
+        ("Flights", money(cost.flights_cents)),
+        ("Stay", money(cost.stay_cents)),
+        ("Activities", money(cost.activities_cents)),
+        ("Daily spending", money(cost.daily_spend_cents)),
+        ("Total", money(cost.total_cents)),
+        ("Budget", money(cost.budget_cents)),
+        ("Remaining", remaining),
+    ]
+
+
+def flight_line(label: str, f) -> str:
+    next_day = " (+1)" if f.arrive_date > f.depart_date else ""
+    return (f"{label} {f.depart_date}: {f.carrier} {'/'.join(f.flight_numbers)}, {f.origin} {f.depart_time} → "
+            f"{f.destination} {f.arrive_time}{next_day}, {stops_words(f.stops)}, {duration(f.duration_min)}")
+
+
+def stay_line(s: StayOption) -> str:
+    return (f"{s.name}, {type_words(s)} in {s.neighbourhood}, rating {s.rating}, {s.minutes_to_center} min to "
+            f"centre, check-in {s.check_in_from}-{s.check_in_until or 'not confirmed'}")
 
 
 def itinerary_sections(it: Itinerary, brief: TripBrief, data: MockData) -> list[str]:
     c = it.candidate
-    cost = c.cost
-    remaining = money(cost.remaining_cents)
-    if cost.remaining_cents < 0:
-        remaining = f"-{remaining}"
     lines = [
-        f"## Option {it.letter} ({it.label}): {money(cost.total_cents)}",
+        f"## Option {it.letter} ({it.label}): {money(c.cost.total_cents)}",
         "### Cost",
         "| Item | Amount |",
         "|---|---|",
-        f"| Flights | {money(cost.flights_cents)} |",
-        f"| Stay | {money(cost.stay_cents)} |",
-        f"| Activities | {money(cost.activities_cents)} |",
-        f"| Daily spending | {money(cost.daily_spend_cents)} |",
-        f"| Total | {money(cost.total_cents)} |",
-        f"| Budget | {money(cost.budget_cents)} |",
-        f"| Remaining | {remaining} |",
+        *[f"| {name} | {amount} |" for name, amount in cost_rows(c.cost)],
         "### Flights",
     ]
     for label, f in (("Outbound", c.outbound), ("Return", c.inbound)):
-        next_day = " (+1)" if f.arrive_date > f.depart_date else ""
-        lines.append(
-            f"- {label} {f.depart_date}: {f.carrier} {'/'.join(f.flight_numbers)}, {f.origin} {f.depart_time} → "
-            f"{f.destination} {f.arrive_time}{next_day}, {stops_words(f.stops)}, {duration(f.duration_min)}")
-    s = c.stay
+        lines.append("- " + flight_line(label, f))
     lines += [
         "### Stay",
-        f"{s.name}, {type_words(s)} in {s.neighbourhood}, rating {s.rating}, {s.minutes_to_center} min to centre, "
-        f"check-in {s.check_in_from}-{s.check_in_until or 'not confirmed'}",
+        stay_line(c.stay),
         "### Day by day",
         *day_lines(it, data),
         "### Trade-offs and compromises",
@@ -185,13 +207,14 @@ def markdown(title: str, status: str, brief: TripBrief, it: Itinerary, data: Moc
         "",
         *itinerary_sections(it, brief, data),
         "",
-        "Prices are mock data, not real. Check prices, availability, visa, health and entry requirements "
-        "before booking. Nothing has been booked or paid.",
+        (it.source_note or "Prices are mock data, not real.")
+        + " Check prices, availability, visa, health and entry requirements before booking. "
+        "Nothing has been booked or paid.",
     ]
     return "\n".join(lines) + "\n"
 
 
-def history_line(event: dict) -> str:
+def history_line(event: dict, data: MockData | None = None) -> str:
     p, round_, phase, agent, kind = event["payload"], event["round"], event["phase"], event["agent"], event["kind"]
     if kind == "proposal":
         if "outbound" in p:
@@ -213,4 +236,6 @@ def history_line(event: dict) -> str:
         text = f"{p['call']} call, {p['input_tokens']} tokens in, {p['output_tokens']} out"
     else:
         text = ", ".join(f"{k}={v}" for k, v in p.items())
+    if data is not None:
+        text = plain(text, data)
     return f"r{round_} {phase} {agent}: {text}"

@@ -39,6 +39,8 @@ class AgentsSection(_Section):
 
 
 class ApiSection(_Section):
+    # auto: your Claude Code sign-in if Claude Code is installed, otherwise the API
+    backend: Literal["auto", "api", "claude_code"] = "auto"
     max_retries: int = Field(default=2, ge=0)
     timeout_s: float = Field(default=600, gt=0)
     fallbacks: Literal["default", "off"] = "default"
@@ -76,6 +78,8 @@ class StorageSection(_Section):
 
 class DataSection(_Section):
     mock_dir: str = "data/mock"
+    # auto: live when SERPAPI_API_KEY is set, otherwise sample data
+    source: Literal["auto", "mock", "live"] = "auto"
 
 
 _AGENT_DEFAULTS = {

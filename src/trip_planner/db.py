@@ -85,6 +85,19 @@ CREATE INDEX idx_runs_trip ON negotiation_runs(trip_id);
 CREATE INDEX idx_events_run ON negotiation_events(run_id, seq);
 CREATE INDEX idx_itin_trip ON itineraries(trip_id);
 """,
+    # 3 (live search cache)
+    """
+CREATE TABLE search_cache (
+  provider       TEXT NOT NULL,
+  query_hash     TEXT NOT NULL,
+  query_json     TEXT NOT NULL,
+  response_json  TEXT NOT NULL,
+  fetched_at     TEXT NOT NULL,
+  expires_at     TEXT NOT NULL,
+  PRIMARY KEY (provider, query_hash)
+);
+CREATE INDEX idx_cache_expiry ON search_cache(expires_at);
+""",
 ]
 
 

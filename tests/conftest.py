@@ -11,6 +11,13 @@ from trip_planner.llm import FakeLLM
 from trip_planner.models import TripBrief
 
 ROOT = Path(__file__).parent.parent
+
+
+@pytest.fixture(autouse=True)
+def no_live_key(monkeypatch):
+    monkeypatch.delenv("SERPAPI_API_KEY", raising=False)
+
+
 FIXTURES = Path(__file__).parent / "fixtures"
 TODAY = dt.date(2027, 1, 15)
 

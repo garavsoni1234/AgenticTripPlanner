@@ -1,0 +1,1349 @@
+[
+ {
+  "code": "BOS",
+  "city": "Boston",
+  "country": "US",
+  "airports": [
+   "BOS"
+  ],
+  "daily_spend_cents_per_person": 9000,
+  "neighbourhoods": [],
+  "latitude": 42.3601,
+  "longitude": -71.0589
+ },
+ {
+  "code": "NYC",
+  "city": "New York",
+  "country": "US",
+  "airports": [
+   "JFK",
+   "EWR",
+   "LGA"
+  ],
+  "daily_spend_cents_per_person": 11000,
+  "neighbourhoods": [],
+  "latitude": 40.758,
+  "longitude": -73.9855
+ },
+ {
+  "code": "LIS",
+  "city": "Lisbon",
+  "country": "PT",
+  "airports": [
+   "LIS"
+  ],
+  "daily_spend_cents_per_person": 6000,
+  "neighbourhoods": [],
+  "latitude": 38.7106,
+  "longitude": -9.1366
+ },
+ {
+  "code": "ROM",
+  "city": "Rome",
+  "country": "IT",
+  "airports": [
+   "FCO",
+   "CIA"
+  ],
+  "daily_spend_cents_per_person": 7500,
+  "neighbourhoods": [],
+  "latitude": 41.8986,
+  "longitude": 12.4769
+ },
+ {
+  "code": "LON",
+  "city": "London",
+  "country": "GB",
+  "airports": [
+   "LHR",
+   "LGW",
+   "STN"
+  ],
+  "daily_spend_cents_per_person": 10000,
+  "neighbourhoods": [],
+  "latitude": 51.5074,
+  "longitude": -0.1278
+ },
+ {
+  "code": "PAR",
+  "city": "Paris",
+  "country": "FR",
+  "airports": [
+   "CDG",
+   "ORY"
+  ],
+  "daily_spend_cents_per_person": 9500,
+  "neighbourhoods": [],
+  "latitude": 48.8566,
+  "longitude": 2.3522
+ },
+ {
+  "code": "BCN",
+  "city": "Barcelona",
+  "country": "ES",
+  "airports": [
+   "BCN"
+  ],
+  "daily_spend_cents_per_person": 7000,
+  "neighbourhoods": [],
+  "latitude": 41.3874,
+  "longitude": 2.1686
+ },
+ {
+  "code": "MAD",
+  "city": "Madrid",
+  "country": "ES",
+  "airports": [
+   "MAD"
+  ],
+  "daily_spend_cents_per_person": 7000,
+  "neighbourhoods": [],
+  "latitude": 40.4168,
+  "longitude": -3.7038
+ },
+ {
+  "code": "AMS",
+  "city": "Amsterdam",
+  "country": "NL",
+  "airports": [
+   "AMS"
+  ],
+  "daily_spend_cents_per_person": 9000,
+  "neighbourhoods": [],
+  "latitude": 52.3676,
+  "longitude": 4.9041
+ },
+ {
+  "code": "BER",
+  "city": "Berlin",
+  "country": "DE",
+  "airports": [
+   "BER"
+  ],
+  "daily_spend_cents_per_person": 7500,
+  "neighbourhoods": [],
+  "latitude": 52.52,
+  "longitude": 13.405
+ },
+ {
+  "code": "MUC",
+  "city": "Munich",
+  "country": "DE",
+  "airports": [
+   "MUC"
+  ],
+  "daily_spend_cents_per_person": 8000,
+  "neighbourhoods": [],
+  "latitude": 48.1372,
+  "longitude": 11.5755
+ },
+ {
+  "code": "VIE",
+  "city": "Vienna",
+  "country": "AT",
+  "airports": [
+   "VIE"
+  ],
+  "daily_spend_cents_per_person": 8000,
+  "neighbourhoods": [],
+  "latitude": 48.2082,
+  "longitude": 16.3738
+ },
+ {
+  "code": "PRG",
+  "city": "Prague",
+  "country": "CZ",
+  "airports": [
+   "PRG"
+  ],
+  "daily_spend_cents_per_person": 5500,
+  "neighbourhoods": [],
+  "latitude": 50.0875,
+  "longitude": 14.4213
+ },
+ {
+  "code": "BUD",
+  "city": "Budapest",
+  "country": "HU",
+  "airports": [
+   "BUD"
+  ],
+  "daily_spend_cents_per_person": 5000,
+  "neighbourhoods": [],
+  "latitude": 47.4979,
+  "longitude": 19.0402
+ },
+ {
+  "code": "ATH",
+  "city": "Athens",
+  "country": "GR",
+  "airports": [
+   "ATH"
+  ],
+  "daily_spend_cents_per_person": 6000,
+  "neighbourhoods": [],
+  "latitude": 37.9755,
+  "longitude": 23.7348
+ },
+ {
+  "code": "IST",
+  "city": "Istanbul",
+  "country": "TR",
+  "airports": [
+   "IST",
+   "SAW"
+  ],
+  "daily_spend_cents_per_person": 4500,
+  "neighbourhoods": [],
+  "latitude": 41.0082,
+  "longitude": 28.9784
+ },
+ {
+  "code": "DUB",
+  "city": "Dublin",
+  "country": "IE",
+  "airports": [
+   "DUB"
+  ],
+  "daily_spend_cents_per_person": 9000,
+  "neighbourhoods": [],
+  "latitude": 53.3498,
+  "longitude": -6.2603
+ },
+ {
+  "code": "EDI",
+  "city": "Edinburgh",
+  "country": "GB",
+  "airports": [
+   "EDI"
+  ],
+  "daily_spend_cents_per_person": 8000,
+  "neighbourhoods": [],
+  "latitude": 55.9533,
+  "longitude": -3.1883
+ },
+ {
+  "code": "REK",
+  "city": "Reykjavik",
+  "country": "IS",
+  "airports": [
+   "KEF"
+  ],
+  "daily_spend_cents_per_person": 12000,
+  "neighbourhoods": [],
+  "latitude": 64.1466,
+  "longitude": -21.9426
+ },
+ {
+  "code": "CPH",
+  "city": "Copenhagen",
+  "country": "DK",
+  "airports": [
+   "CPH"
+  ],
+  "daily_spend_cents_per_person": 10000,
+  "neighbourhoods": [],
+  "latitude": 55.6761,
+  "longitude": 12.5683
+ },
+ {
+  "code": "STO",
+  "city": "Stockholm",
+  "country": "SE",
+  "airports": [
+   "ARN"
+  ],
+  "daily_spend_cents_per_person": 9000,
+  "neighbourhoods": [],
+  "latitude": 59.3293,
+  "longitude": 18.0686
+ },
+ {
+  "code": "ZRH",
+  "city": "Zurich",
+  "country": "CH",
+  "airports": [
+   "ZRH"
+  ],
+  "daily_spend_cents_per_person": 12000,
+  "neighbourhoods": [],
+  "latitude": 47.3769,
+  "longitude": 8.5417
+ },
+ {
+  "code": "VCE",
+  "city": "Venice",
+  "country": "IT",
+  "airports": [
+   "VCE"
+  ],
+  "daily_spend_cents_per_person": 8500,
+  "neighbourhoods": [],
+  "latitude": 45.4343,
+  "longitude": 12.3388
+ },
+ {
+  "code": "FLR",
+  "city": "Florence",
+  "country": "IT",
+  "airports": [
+   "FLR"
+  ],
+  "daily_spend_cents_per_person": 7500,
+  "neighbourhoods": [],
+  "latitude": 43.7696,
+  "longitude": 11.2558
+ },
+ {
+  "code": "MIL",
+  "city": "Milan",
+  "country": "IT",
+  "airports": [
+   "MXP",
+   "LIN"
+  ],
+  "daily_spend_cents_per_person": 8000,
+  "neighbourhoods": [],
+  "latitude": 45.4642,
+  "longitude": 9.19
+ },
+ {
+  "code": "OPO",
+  "city": "Porto",
+  "country": "PT",
+  "airports": [
+   "OPO"
+  ],
+  "daily_spend_cents_per_person": 5500,
+  "neighbourhoods": [],
+  "latitude": 41.1496,
+  "longitude": -8.6109
+ },
+ {
+  "code": "TYO",
+  "city": "Tokyo",
+  "country": "JP",
+  "airports": [
+   "HND",
+   "NRT"
+  ],
+  "daily_spend_cents_per_person": 8000,
+  "neighbourhoods": [],
+  "latitude": 35.6812,
+  "longitude": 139.7671
+ },
+ {
+  "code": "OSA",
+  "city": "Osaka",
+  "country": "JP",
+  "airports": [
+   "KIX",
+   "ITM"
+  ],
+  "daily_spend_cents_per_person": 7000,
+  "neighbourhoods": [],
+  "latitude": 34.6937,
+  "longitude": 135.5023
+ },
+ {
+  "code": "SEL",
+  "city": "Seoul",
+  "country": "KR",
+  "airports": [
+   "ICN",
+   "GMP"
+  ],
+  "daily_spend_cents_per_person": 7000,
+  "neighbourhoods": [],
+  "latitude": 37.5665,
+  "longitude": 126.978
+ },
+ {
+  "code": "BKK",
+  "city": "Bangkok",
+  "country": "TH",
+  "airports": [
+   "BKK",
+   "DMK"
+  ],
+  "daily_spend_cents_per_person": 4000,
+  "neighbourhoods": [],
+  "latitude": 13.7563,
+  "longitude": 100.5018
+ },
+ {
+  "code": "SIN",
+  "city": "Singapore",
+  "country": "SG",
+  "airports": [
+   "SIN"
+  ],
+  "daily_spend_cents_per_person": 8500,
+  "neighbourhoods": [],
+  "latitude": 1.2903,
+  "longitude": 103.8519
+ },
+ {
+  "code": "HKG",
+  "city": "Hong Kong",
+  "country": "HK",
+  "airports": [
+   "HKG"
+  ],
+  "daily_spend_cents_per_person": 8500,
+  "neighbourhoods": [],
+  "latitude": 22.3193,
+  "longitude": 114.1694
+ },
+ {
+  "code": "DPS",
+  "city": "Bali",
+  "country": "ID",
+  "airports": [
+   "DPS"
+  ],
+  "daily_spend_cents_per_person": 4000,
+  "neighbourhoods": [],
+  "latitude": -8.65,
+  "longitude": 115.2167
+ },
+ {
+  "code": "DEL",
+  "city": "Delhi",
+  "country": "IN",
+  "airports": [
+   "DEL"
+  ],
+  "daily_spend_cents_per_person": 3500,
+  "neighbourhoods": [],
+  "latitude": 28.6139,
+  "longitude": 77.209
+ },
+ {
+  "code": "BOM",
+  "city": "Mumbai",
+  "country": "IN",
+  "airports": [
+   "BOM"
+  ],
+  "daily_spend_cents_per_person": 4000,
+  "neighbourhoods": [],
+  "latitude": 18.9388,
+  "longitude": 72.8354
+ },
+ {
+  "code": "GOI",
+  "city": "Goa",
+  "country": "IN",
+  "airports": [
+   "GOI",
+   "GOX"
+  ],
+  "daily_spend_cents_per_person": 3500,
+  "neighbourhoods": [],
+  "latitude": 15.4989,
+  "longitude": 73.8278
+ },
+ {
+  "code": "BLR",
+  "city": "Bengaluru",
+  "country": "IN",
+  "airports": [
+   "BLR"
+  ],
+  "daily_spend_cents_per_person": 3500,
+  "neighbourhoods": [],
+  "latitude": 12.9716,
+  "longitude": 77.5946
+ },
+ {
+  "code": "DXB",
+  "city": "Dubai",
+  "country": "AE",
+  "airports": [
+   "DXB"
+  ],
+  "daily_spend_cents_per_person": 9500,
+  "neighbourhoods": [],
+  "latitude": 25.2048,
+  "longitude": 55.2708
+ },
+ {
+  "code": "CAI",
+  "city": "Cairo",
+  "country": "EG",
+  "airports": [
+   "CAI"
+  ],
+  "daily_spend_cents_per_person": 3500,
+  "neighbourhoods": [],
+  "latitude": 30.0444,
+  "longitude": 31.2357
+ },
+ {
+  "code": "RAK",
+  "city": "Marrakech",
+  "country": "MA",
+  "airports": [
+   "RAK"
+  ],
+  "daily_spend_cents_per_person": 4500,
+  "neighbourhoods": [],
+  "latitude": 31.6258,
+  "longitude": -7.9891
+ },
+ {
+  "code": "CPT",
+  "city": "Cape Town",
+  "country": "ZA",
+  "airports": [
+   "CPT"
+  ],
+  "daily_spend_cents_per_person": 5000,
+  "neighbourhoods": [],
+  "latitude": -33.9249,
+  "longitude": 18.4241
+ },
+ {
+  "code": "SYD",
+  "city": "Sydney",
+  "country": "AU",
+  "airports": [
+   "SYD"
+  ],
+  "daily_spend_cents_per_person": 9000,
+  "neighbourhoods": [],
+  "latitude": -33.8688,
+  "longitude": 151.2093
+ },
+ {
+  "code": "AKL",
+  "city": "Auckland",
+  "country": "NZ",
+  "airports": [
+   "AKL"
+  ],
+  "daily_spend_cents_per_person": 8500,
+  "neighbourhoods": [],
+  "latitude": -36.8485,
+  "longitude": 174.7633
+ },
+ {
+  "code": "SFO",
+  "city": "San Francisco",
+  "country": "US",
+  "airports": [
+   "SFO",
+   "OAK"
+  ],
+  "daily_spend_cents_per_person": 11000,
+  "neighbourhoods": [],
+  "latitude": 37.7749,
+  "longitude": -122.4194
+ },
+ {
+  "code": "LAX",
+  "city": "Los Angeles",
+  "country": "US",
+  "airports": [
+   "LAX"
+  ],
+  "daily_spend_cents_per_person": 10000,
+  "neighbourhoods": [],
+  "latitude": 34.0522,
+  "longitude": -118.2437
+ },
+ {
+  "code": "CHI",
+  "city": "Chicago",
+  "country": "US",
+  "airports": [
+   "ORD",
+   "MDW"
+  ],
+  "daily_spend_cents_per_person": 9000,
+  "neighbourhoods": [],
+  "latitude": 41.8781,
+  "longitude": -87.6298
+ },
+ {
+  "code": "MIA",
+  "city": "Miami",
+  "country": "US",
+  "airports": [
+   "MIA",
+   "FLL"
+  ],
+  "daily_spend_cents_per_person": 10000,
+  "neighbourhoods": [],
+  "latitude": 25.7617,
+  "longitude": -80.1918
+ },
+ {
+  "code": "SEA",
+  "city": "Seattle",
+  "country": "US",
+  "airports": [
+   "SEA"
+  ],
+  "daily_spend_cents_per_person": 9500,
+  "neighbourhoods": [],
+  "latitude": 47.6062,
+  "longitude": -122.3321
+ },
+ {
+  "code": "WAS",
+  "city": "Washington",
+  "country": "US",
+  "airports": [
+   "IAD",
+   "DCA",
+   "BWI"
+  ],
+  "daily_spend_cents_per_person": 9000,
+  "neighbourhoods": [],
+  "latitude": 38.9072,
+  "longitude": -77.0369
+ },
+ {
+  "code": "LAS",
+  "city": "Las Vegas",
+  "country": "US",
+  "airports": [
+   "LAS"
+  ],
+  "daily_spend_cents_per_person": 9500,
+  "neighbourhoods": [],
+  "latitude": 36.1147,
+  "longitude": -115.1728
+ },
+ {
+  "code": "HNL",
+  "city": "Honolulu",
+  "country": "US",
+  "airports": [
+   "HNL"
+  ],
+  "daily_spend_cents_per_person": 11000,
+  "neighbourhoods": [],
+  "latitude": 21.3069,
+  "longitude": -157.8583
+ },
+ {
+  "code": "YTO",
+  "city": "Toronto",
+  "country": "CA",
+  "airports": [
+   "YYZ",
+   "YTZ"
+  ],
+  "daily_spend_cents_per_person": 8000,
+  "neighbourhoods": [],
+  "latitude": 43.6532,
+  "longitude": -79.3832
+ },
+ {
+  "code": "YVR",
+  "city": "Vancouver",
+  "country": "CA",
+  "airports": [
+   "YVR"
+  ],
+  "daily_spend_cents_per_person": 8500,
+  "neighbourhoods": [],
+  "latitude": 49.2827,
+  "longitude": -123.1207
+ },
+ {
+  "code": "MEX",
+  "city": "Mexico City",
+  "country": "MX",
+  "airports": [
+   "MEX"
+  ],
+  "daily_spend_cents_per_person": 4500,
+  "neighbourhoods": [],
+  "latitude": 19.4326,
+  "longitude": -99.1332
+ },
+ {
+  "code": "CUN",
+  "city": "Cancun",
+  "country": "MX",
+  "airports": [
+   "CUN"
+  ],
+  "daily_spend_cents_per_person": 7000,
+  "neighbourhoods": [],
+  "latitude": 21.1619,
+  "longitude": -86.8515
+ },
+ {
+  "code": "RIO",
+  "city": "Rio de Janeiro",
+  "country": "BR",
+  "airports": [
+   "GIG",
+   "SDU"
+  ],
+  "daily_spend_cents_per_person": 5500,
+  "neighbourhoods": [],
+  "latitude": -22.9068,
+  "longitude": -43.1729
+ },
+ {
+  "code": "BUE",
+  "city": "Buenos Aires",
+  "country": "AR",
+  "airports": [
+   "EZE",
+   "AEP"
+  ],
+  "daily_spend_cents_per_person": 4500,
+  "neighbourhoods": [],
+  "latitude": -34.6037,
+  "longitude": -58.3816
+ },
+ {
+  "code": "LIM",
+  "city": "Lima",
+  "country": "PE",
+  "airports": [
+   "LIM"
+  ],
+  "daily_spend_cents_per_person": 4000,
+  "neighbourhoods": [],
+  "latitude": -12.0464,
+  "longitude": -77.0428
+ },
+ {
+  "code": "ATL",
+  "city": "Atlanta",
+  "country": "US",
+  "airports": [
+   "ATL"
+  ],
+  "daily_spend_cents_per_person": 9000,
+  "neighbourhoods": [],
+  "latitude": 33.749,
+  "longitude": -84.388
+ },
+ {
+  "code": "HOU",
+  "city": "Houston",
+  "country": "US",
+  "airports": [
+   "IAH",
+   "HOU"
+  ],
+  "daily_spend_cents_per_person": 8500,
+  "neighbourhoods": [],
+  "latitude": 29.7604,
+  "longitude": -95.3698
+ },
+ {
+  "code": "DFW",
+  "city": "Dallas",
+  "country": "US",
+  "airports": [
+   "DFW",
+   "DAL"
+  ],
+  "daily_spend_cents_per_person": 8500,
+  "neighbourhoods": [],
+  "latitude": 32.7767,
+  "longitude": -96.797
+ },
+ {
+  "code": "DEN",
+  "city": "Denver",
+  "country": "US",
+  "airports": [
+   "DEN"
+  ],
+  "daily_spend_cents_per_person": 9000,
+  "neighbourhoods": [],
+  "latitude": 39.7392,
+  "longitude": -104.9903
+ },
+ {
+  "code": "MCO",
+  "city": "Orlando",
+  "country": "US",
+  "airports": [
+   "MCO"
+  ],
+  "daily_spend_cents_per_person": 9000,
+  "neighbourhoods": [],
+  "latitude": 28.5383,
+  "longitude": -81.3792
+ },
+ {
+  "code": "PHX",
+  "city": "Phoenix",
+  "country": "US",
+  "airports": [
+   "PHX"
+  ],
+  "daily_spend_cents_per_person": 8500,
+  "neighbourhoods": [],
+  "latitude": 33.4484,
+  "longitude": -112.074
+ },
+ {
+  "code": "PHL",
+  "city": "Philadelphia",
+  "country": "US",
+  "airports": [
+   "PHL"
+  ],
+  "daily_spend_cents_per_person": 9000,
+  "neighbourhoods": [],
+  "latitude": 39.9526,
+  "longitude": -75.1652
+ },
+ {
+  "code": "SAN",
+  "city": "San Diego",
+  "country": "US",
+  "airports": [
+   "SAN"
+  ],
+  "daily_spend_cents_per_person": 9500,
+  "neighbourhoods": [],
+  "latitude": 32.7157,
+  "longitude": -117.1611
+ },
+ {
+  "code": "MSY",
+  "city": "New Orleans",
+  "country": "US",
+  "airports": [
+   "MSY"
+  ],
+  "daily_spend_cents_per_person": 8500,
+  "neighbourhoods": [],
+  "latitude": 29.9511,
+  "longitude": -90.0715
+ },
+ {
+  "code": "BNA",
+  "city": "Nashville",
+  "country": "US",
+  "airports": [
+   "BNA"
+  ],
+  "daily_spend_cents_per_person": 8500,
+  "neighbourhoods": [],
+  "latitude": 36.1627,
+  "longitude": -86.7816
+ },
+ {
+  "code": "AUS",
+  "city": "Austin",
+  "country": "US",
+  "airports": [
+   "AUS"
+  ],
+  "daily_spend_cents_per_person": 8500,
+  "neighbourhoods": [],
+  "latitude": 30.2672,
+  "longitude": -97.7431
+ },
+ {
+  "code": "MSP",
+  "city": "Minneapolis",
+  "country": "US",
+  "airports": [
+   "MSP"
+  ],
+  "daily_spend_cents_per_person": 8500,
+  "neighbourhoods": [],
+  "latitude": 44.9778,
+  "longitude": -93.265
+ },
+ {
+  "code": "DTW",
+  "city": "Detroit",
+  "country": "US",
+  "airports": [
+   "DTW"
+  ],
+  "daily_spend_cents_per_person": 8000,
+  "neighbourhoods": [],
+  "latitude": 42.3314,
+  "longitude": -83.0458
+ },
+ {
+  "code": "CLT",
+  "city": "Charlotte",
+  "country": "US",
+  "airports": [
+   "CLT"
+  ],
+  "daily_spend_cents_per_person": 8000,
+  "neighbourhoods": [],
+  "latitude": 35.2271,
+  "longitude": -80.8431
+ },
+ {
+  "code": "YMQ",
+  "city": "Montreal",
+  "country": "CA",
+  "airports": [
+   "YUL"
+  ],
+  "daily_spend_cents_per_person": 7500,
+  "neighbourhoods": [],
+  "latitude": 45.5017,
+  "longitude": -73.5673
+ },
+ {
+  "code": "SJU",
+  "city": "San Juan",
+  "country": "PR",
+  "airports": [
+   "SJU"
+  ],
+  "daily_spend_cents_per_person": 8000,
+  "neighbourhoods": [],
+  "latitude": 18.4655,
+  "longitude": -66.1057
+ },
+ {
+  "code": "MAN",
+  "city": "Manchester",
+  "country": "GB",
+  "airports": [
+   "MAN"
+  ],
+  "daily_spend_cents_per_person": 7500,
+  "neighbourhoods": [],
+  "latitude": 53.4808,
+  "longitude": -2.2426
+ },
+ {
+  "code": "GLA",
+  "city": "Glasgow",
+  "country": "GB",
+  "airports": [
+   "GLA"
+  ],
+  "daily_spend_cents_per_person": 7500,
+  "neighbourhoods": [],
+  "latitude": 55.8642,
+  "longitude": -4.2518
+ },
+ {
+  "code": "BRU",
+  "city": "Brussels",
+  "country": "BE",
+  "airports": [
+   "BRU"
+  ],
+  "daily_spend_cents_per_person": 8000,
+  "neighbourhoods": [],
+  "latitude": 50.8503,
+  "longitude": 4.3517
+ },
+ {
+  "code": "FRA",
+  "city": "Frankfurt",
+  "country": "DE",
+  "airports": [
+   "FRA"
+  ],
+  "daily_spend_cents_per_person": 8000,
+  "neighbourhoods": [],
+  "latitude": 50.1109,
+  "longitude": 8.6821
+ },
+ {
+  "code": "HAM",
+  "city": "Hamburg",
+  "country": "DE",
+  "airports": [
+   "HAM"
+  ],
+  "daily_spend_cents_per_person": 7800,
+  "neighbourhoods": [],
+  "latitude": 53.5511,
+  "longitude": 9.9937
+ },
+ {
+  "code": "WAW",
+  "city": "Warsaw",
+  "country": "PL",
+  "airports": [
+   "WAW"
+  ],
+  "daily_spend_cents_per_person": 5500,
+  "neighbourhoods": [],
+  "latitude": 52.2297,
+  "longitude": 21.0122
+ },
+ {
+  "code": "KRK",
+  "city": "Krakow",
+  "country": "PL",
+  "airports": [
+   "KRK"
+  ],
+  "daily_spend_cents_per_person": 5000,
+  "neighbourhoods": [],
+  "latitude": 50.0647,
+  "longitude": 19.945
+ },
+ {
+  "code": "NCE",
+  "city": "Nice",
+  "country": "FR",
+  "airports": [
+   "NCE"
+  ],
+  "daily_spend_cents_per_person": 9000,
+  "neighbourhoods": [],
+  "latitude": 43.7102,
+  "longitude": 7.262
+ },
+ {
+  "code": "LYS",
+  "city": "Lyon",
+  "country": "FR",
+  "airports": [
+   "LYS"
+  ],
+  "daily_spend_cents_per_person": 7800,
+  "neighbourhoods": [],
+  "latitude": 45.764,
+  "longitude": 4.8357
+ },
+ {
+  "code": "SVQ",
+  "city": "Seville",
+  "country": "ES",
+  "airports": [
+   "SVQ"
+  ],
+  "daily_spend_cents_per_person": 6000,
+  "neighbourhoods": [],
+  "latitude": 37.3891,
+  "longitude": -5.9845
+ },
+ {
+  "code": "VLC",
+  "city": "Valencia",
+  "country": "ES",
+  "airports": [
+   "VLC"
+  ],
+  "daily_spend_cents_per_person": 6000,
+  "neighbourhoods": [],
+  "latitude": 39.4699,
+  "longitude": -0.3763
+ },
+ {
+  "code": "NAP",
+  "city": "Naples",
+  "country": "IT",
+  "airports": [
+   "NAP"
+  ],
+  "daily_spend_cents_per_person": 6500,
+  "neighbourhoods": [],
+  "latitude": 40.8518,
+  "longitude": 14.2681
+ },
+ {
+  "code": "OSL",
+  "city": "Oslo",
+  "country": "NO",
+  "airports": [
+   "OSL"
+  ],
+  "daily_spend_cents_per_person": 11000,
+  "neighbourhoods": [],
+  "latitude": 59.9139,
+  "longitude": 10.7522
+ },
+ {
+  "code": "HEL",
+  "city": "Helsinki",
+  "country": "FI",
+  "airports": [
+   "HEL"
+  ],
+  "daily_spend_cents_per_person": 8500,
+  "neighbourhoods": [],
+  "latitude": 60.1699,
+  "longitude": 24.9384
+ },
+ {
+  "code": "SPU",
+  "city": "Split",
+  "country": "HR",
+  "airports": [
+   "SPU"
+  ],
+  "daily_spend_cents_per_person": 6500,
+  "neighbourhoods": [],
+  "latitude": 43.5081,
+  "longitude": 16.4402
+ },
+ {
+  "code": "DBV",
+  "city": "Dubrovnik",
+  "country": "HR",
+  "airports": [
+   "DBV"
+  ],
+  "daily_spend_cents_per_person": 7000,
+  "neighbourhoods": [],
+  "latitude": 42.6507,
+  "longitude": 18.0944
+ },
+ {
+  "code": "MLA",
+  "city": "Malta",
+  "country": "MT",
+  "airports": [
+   "MLA"
+  ],
+  "daily_spend_cents_per_person": 6500,
+  "neighbourhoods": [],
+  "latitude": 35.8989,
+  "longitude": 14.5146
+ },
+ {
+  "code": "DOH",
+  "city": "Doha",
+  "country": "QA",
+  "airports": [
+   "DOH"
+  ],
+  "daily_spend_cents_per_person": 8000,
+  "neighbourhoods": [],
+  "latitude": 25.2854,
+  "longitude": 51.531
+ },
+ {
+  "code": "AUH",
+  "city": "Abu Dhabi",
+  "country": "AE",
+  "airports": [
+   "AUH"
+  ],
+  "daily_spend_cents_per_person": 8500,
+  "neighbourhoods": [],
+  "latitude": 24.4539,
+  "longitude": 54.3773
+ },
+ {
+  "code": "TLV",
+  "city": "Tel Aviv",
+  "country": "IL",
+  "airports": [
+   "TLV"
+  ],
+  "daily_spend_cents_per_person": 10000,
+  "neighbourhoods": [],
+  "latitude": 32.0853,
+  "longitude": 34.7818
+ },
+ {
+  "code": "BJS",
+  "city": "Beijing",
+  "country": "CN",
+  "airports": [
+   "PEK",
+   "PKX"
+  ],
+  "daily_spend_cents_per_person": 5000,
+  "neighbourhoods": [],
+  "latitude": 39.9042,
+  "longitude": 116.4074
+ },
+ {
+  "code": "SHA",
+  "city": "Shanghai",
+  "country": "CN",
+  "airports": [
+   "PVG",
+   "SHA"
+  ],
+  "daily_spend_cents_per_person": 5500,
+  "neighbourhoods": [],
+  "latitude": 31.2304,
+  "longitude": 121.4737
+ },
+ {
+  "code": "TPE",
+  "city": "Taipei",
+  "country": "TW",
+  "airports": [
+   "TPE",
+   "TSA"
+  ],
+  "daily_spend_cents_per_person": 5000,
+  "neighbourhoods": [],
+  "latitude": 25.033,
+  "longitude": 121.5654
+ },
+ {
+  "code": "MNL",
+  "city": "Manila",
+  "country": "PH",
+  "airports": [
+   "MNL"
+  ],
+  "daily_spend_cents_per_person": 3500,
+  "neighbourhoods": [],
+  "latitude": 14.5995,
+  "longitude": 120.9842
+ },
+ {
+  "code": "KUL",
+  "city": "Kuala Lumpur",
+  "country": "MY",
+  "airports": [
+   "KUL"
+  ],
+  "daily_spend_cents_per_person": 3500,
+  "neighbourhoods": [],
+  "latitude": 3.139,
+  "longitude": 101.6869
+ },
+ {
+  "code": "HAN",
+  "city": "Hanoi",
+  "country": "VN",
+  "airports": [
+   "HAN"
+  ],
+  "daily_spend_cents_per_person": 2800,
+  "neighbourhoods": [],
+  "latitude": 21.0285,
+  "longitude": 105.8542
+ },
+ {
+  "code": "SGN",
+  "city": "Ho Chi Minh City",
+  "country": "VN",
+  "airports": [
+   "SGN"
+  ],
+  "daily_spend_cents_per_person": 3000,
+  "neighbourhoods": [],
+  "latitude": 10.8231,
+  "longitude": 106.6297
+ },
+ {
+  "code": "CCU",
+  "city": "Kolkata",
+  "country": "IN",
+  "airports": [
+   "CCU"
+  ],
+  "daily_spend_cents_per_person": 2500,
+  "neighbourhoods": [],
+  "latitude": 22.5726,
+  "longitude": 88.3639
+ },
+ {
+  "code": "MAA",
+  "city": "Chennai",
+  "country": "IN",
+  "airports": [
+   "MAA"
+  ],
+  "daily_spend_cents_per_person": 2500,
+  "neighbourhoods": [],
+  "latitude": 13.0827,
+  "longitude": 80.2707
+ },
+ {
+  "code": "HYD",
+  "city": "Hyderabad",
+  "country": "IN",
+  "airports": [
+   "HYD"
+  ],
+  "daily_spend_cents_per_person": 2500,
+  "neighbourhoods": [],
+  "latitude": 17.385,
+  "longitude": 78.4867
+ },
+ {
+  "code": "NBO",
+  "city": "Nairobi",
+  "country": "KE",
+  "airports": [
+   "NBO"
+  ],
+  "daily_spend_cents_per_person": 4500,
+  "neighbourhoods": [],
+  "latitude": -1.2921,
+  "longitude": 36.8219
+ },
+ {
+  "code": "JNB",
+  "city": "Johannesburg",
+  "country": "ZA",
+  "airports": [
+   "JNB"
+  ],
+  "daily_spend_cents_per_person": 4500,
+  "neighbourhoods": [],
+  "latitude": -26.2041,
+  "longitude": 28.0473
+ },
+ {
+  "code": "BOG",
+  "city": "Bogota",
+  "country": "CO",
+  "airports": [
+   "BOG"
+  ],
+  "daily_spend_cents_per_person": 4000,
+  "neighbourhoods": [],
+  "latitude": 4.711,
+  "longitude": -74.0721
+ },
+ {
+  "code": "SCL",
+  "city": "Santiago",
+  "country": "CL",
+  "airports": [
+   "SCL"
+  ],
+  "daily_spend_cents_per_person": 5000,
+  "neighbourhoods": [],
+  "latitude": -33.4489,
+  "longitude": -70.6693
+ },
+ {
+  "code": "SAO",
+  "city": "Sao Paulo",
+  "country": "BR",
+  "airports": [
+   "GRU",
+   "CGH"
+  ],
+  "daily_spend_cents_per_person": 5500,
+  "neighbourhoods": [],
+  "latitude": -23.5505,
+  "longitude": -46.6333
+ },
+ {
+  "code": "PTY",
+  "city": "Panama City",
+  "country": "PA",
+  "airports": [
+   "PTY"
+  ],
+  "daily_spend_cents_per_person": 5500,
+  "neighbourhoods": [],
+  "latitude": 8.9824,
+  "longitude": -79.5199
+ }
+]

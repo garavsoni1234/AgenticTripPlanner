@@ -25,6 +25,8 @@ class Place(Model):
     airports: list[str]
     daily_spend_cents_per_person: Cents
     neighbourhoods: list[str]
+    latitude: float | None = None
+    longitude: float | None = None
 
 
 class FlightSchedule(Model):
@@ -61,7 +63,8 @@ class Stay(Model):
     minutes_to_center: int
     features: list[StayFeature]
     check_in_from: HHMM
-    check_in_until: HHMM
+    check_in_until: HHMM | None
+    unknown_features: list[StayFeature] = Field(default_factory=list)
     check_out_by: HHMM
     max_guests_per_room: int = Field(ge=1)
     nightly_base_cents: Cents
@@ -78,6 +81,7 @@ class MockData:
     stays: dict[str, Stay]
     activities: dict[str, Activity]
     travel_times: dict[str, dict[str, int]]
+    source_note: str = ""  # set when flights and stays are live
 
     def minutes_between(self, city: str, a: str, b: str) -> int:
         if a == b:
@@ -136,6 +140,10 @@ def load_data(directory: str | Path) -> MockData:
                 bad(file, f"{i}.city", f"unknown city {item.city}")
             elif item.neighbourhood not in places[item.city].neighbourhoods:
                 bad(file, f"{i}.neighbourhood", f"unknown neighbourhood {item.neighbourhood}")
+
+    for i, stay in enumerate(loaded["stays.json"]):
+        if stay.check_in_until is None:
+            bad("stays.json", f"{i}.check_in_until", "required")
 
     for i, activity in enumerate(loaded["activities.json"]):
         if activity.opening_hours is None or activity.step_free is None:

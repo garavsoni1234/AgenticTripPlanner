@@ -516,6 +516,7 @@ class Itinerary(Model):
     candidate: Candidate
     compromises: list[Compromise] = Field(default_factory=list)
     not_checked: list[str] = Field(default_factory=list)
+    source_note: str = ""
 
 
 class RelaxOption(Model):

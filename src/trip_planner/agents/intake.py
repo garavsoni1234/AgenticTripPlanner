@@ -124,11 +124,32 @@ def complete(
         return None, ["dates"]
 
 
-def questions_for(missing: list[str], asked: list[IntakeQuestion]) -> list[IntakeQuestion]:
-    """The model's questions, with a templated one for any missing field it did not ask about."""
+MAX_CITY_CHOICES = 12
+
+
+def questions_for(
+    missing: list[str], asked: list[IntakeQuestion], cities: list[str] | None = None
+) -> list[IntakeQuestion]:
+    """The model's questions, with a templated one for any missing field it did not ask about.
+
+    With `cities`, a question about the origin or destination also lists the cities the planner knows,
+    so "no matching city" tells the user what to pick instead."""
     covered = {str(q.field) for q in asked}
     extra = [
         IntakeQuestion(field=QuestionField(m), question=TEMPLATE_QUESTIONS[m])
         for m in missing if m not in covered
     ]
-    return [q for q in asked if str(q.field) in missing] + extra
+    questions = [q for q in asked if str(q.field) in missing] + extra
+    if cities:
+        names = sorted(cities)
+        for i, q in enumerate(questions):
+            if str(q.field) not in ("origin", "destination"):
+                continue
+            if len(names) <= MAX_CITY_CHOICES:
+                questions[i] = q.model_copy(update={
+                    "choices": names, "question": f"{q.question} Available cities: {', '.join(names)}."})
+            else:
+                questions[i] = q.model_copy(update={
+                    "question": f"{q.question} The planner knows {len(names)} cities, "
+                                f"for example {', '.join(names[:8])}."})
+    return questions

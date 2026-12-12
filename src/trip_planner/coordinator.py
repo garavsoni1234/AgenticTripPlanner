@@ -20,6 +20,7 @@ from .config import Config
 from .data import MockData
 from .db import ItineraryRepo, RunRepo, TripRepo
 from .ids import new_id
+from .plain import plain
 from .llm import (
     AgentOutputError,
     AgentRefusalError,
@@ -242,7 +243,7 @@ class _Negotiation:
         elif agent == "stay":
             old = (old or self._rank1(previous.options) or "").partition("@")[0]
             new = (self._rank1(proposal.options) or "").partition("@")[0]
-        self.changes.append({"agent": agent, "old": old, "new": new, "reason": objection.message})
+        self.changes.append({"agent": agent, "old": old, "new": new, "reason": plain(objection.message, self.data)})
 
     # --- steps 2 and 3: assemble, check, score ---
 
@@ -398,11 +399,13 @@ class _Negotiation:
 
     def _negotiation_compromises(self, c: Candidate) -> list[Compromise]:
         out = []
+        seen = set()
         in_use = {"flight": {c.outbound.id, c.inbound.id}, "stay": {c.stay.stay_id}, "activity": {c.plan.plan_id}}
         for change in self.changes:
             agent, old, new = change["agent"], change["old"], change["new"]
-            if new not in in_use[agent] or (agent != "activity" and old == new):
+            if new not in in_use[agent] or (agent != "activity" and old == new) or (agent, old, new) in seen:
                 continue
+            seen.add((agent, old, new))
             if agent == "activity":
                 text = f"Activity changed plan {new}: {change['reason']}"
             else:
@@ -432,6 +435,7 @@ class _Negotiation:
             out.append(Itinerary(
                 id=self.deps.ids("i"), letter=letter, label=label, candidate=c,
                 compromises=compromises + extra, not_checked=not_checked,
+                source_note=self.data.source_note,
             ))
         return out
 
